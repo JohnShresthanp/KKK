@@ -27,52 +27,52 @@ class MoviePosterCard extends StatelessWidget {
           height: 210,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(ProfileTheme.borderRadius),
-            color: ProfileTheme.secondarySurface,
+            color: ProfileTheme.secondarySurface(context),
           ),
           child: isPlaceholder
-              ? _buildPlaceholder()
-              : _buildPoster(),
+              ? _buildPlaceholder(context)
+              : _buildPoster(context),
         ),
       ),
     ).animate().fadeIn(duration: 400.ms).slideX(begin: 0.1);
   }
 
-  Widget _buildPlaceholder() {
+  Widget _buildPlaceholder(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(ProfileTheme.borderRadius),
-        color: ProfileTheme.secondarySurface,
+        color: ProfileTheme.secondarySurface(context),
         border: Border.all(
-          color: ProfileTheme.divider,
+          color: ProfileTheme.divider(context),
           width: 1,
         ),
       ),
-      child: const Center(
+      child: Center(
         child: Icon(
           Icons.movie_outlined,
-          color: ProfileTheme.greyText,
+          color: ProfileTheme.greyText(context),
           size: 40,
         ),
       ),
     );
   }
 
-  Widget _buildPoster() {
+  Widget _buildPoster(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(ProfileTheme.borderRadius),
       child: CachedNetworkImage(
         imageUrl: posterUrl ?? '',
         fit: BoxFit.cover,
-        placeholder: (_, __) => Container(
-          color: ProfileTheme.secondarySurface,
+        placeholder: (_, _) => Container(
+          color: ProfileTheme.secondarySurface(context),
           child: const Center(
             child: CircularProgressIndicator(
-              color: ProfileTheme.accentGreen,
+              color: ProfileTheme.accentGold,
               strokeWidth: 2,
             ),
           ),
         ),
-        errorWidget: (_, __, ___) => _buildPlaceholder(),
+        errorWidget: (_, _, _) => _buildPlaceholder(context),
       ),
     );
   }

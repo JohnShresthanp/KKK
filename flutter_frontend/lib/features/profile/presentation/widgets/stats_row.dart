@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../theme/profile_theme.dart';
 
 class StatsRow extends StatelessWidget {
   final int films;
   final int following;
   final int followers;
+  final int reviews;
   final VoidCallback? onFollowingTap;
   final VoidCallback? onFollowersTap;
 
@@ -13,6 +15,7 @@ class StatsRow extends StatelessWidget {
     required this.films,
     required this.following,
     required this.followers,
+    required this.reviews,
     this.onFollowingTap,
     this.onFollowersTap,
   });
@@ -20,49 +23,47 @@ class StatsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: ProfileTheme.pagePadding,
-        vertical: 20,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Expanded(
-            child: GestureDetector(
-              onTap: null,
-              child: _buildStat(films.toString(), 'FILMS'),
-            ),
+          GestureDetector(
+            onTap: onFollowingTap,
+            child: _buildStat(context, following.toString(), 'FOLLOWING'),
           ),
-          Expanded(
-            child: GestureDetector(
-              onTap: onFollowingTap,
-              child: _buildStat(following.toString(), 'FOLLOWING'),
-            ),
+          GestureDetector(
+            onTap: onFollowersTap,
+            child: _buildStat(context, followers.toString(), 'FOLLOWERS'),
           ),
-          Expanded(
-            child: GestureDetector(
-              onTap: onFollowersTap,
-              child: _buildStat(followers.toString(), 'FOLLOWERS'),
-            ),
-          ),
+          _buildStat(context, films.toString(), 'FILMS'),
+          _buildStat(context, reviews.toString(), 'REVIEWS'),
         ],
       ),
     );
   }
 
-  Widget _buildStat(String value, String label) {
+  Widget _buildStat(BuildContext context, String value, String label) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           value,
-          style: ProfileTheme.statNumber,
+          style: GoogleFonts.inter(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: ProfileTheme.primaryText(context),
+          ),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 2),
         Text(
           label,
-          style: ProfileTheme.statLabel,
+          style: GoogleFonts.inter(
+            fontSize: 8,
+            fontWeight: FontWeight.w500,
+            color: ProfileTheme.greyText(context),
+            letterSpacing: 0.8,
+          ),
           textAlign: TextAlign.center,
         ),
       ],

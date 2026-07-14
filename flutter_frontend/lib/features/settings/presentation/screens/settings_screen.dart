@@ -192,7 +192,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               color: AppColors.primary,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.camera_alt, size: 18, color: Colors.white),
+                            child: Icon(Icons.camera_alt, size: 18, color: Theme.of(context).colorScheme.onPrimary),
                           ),
                         ),
                       ],
@@ -212,6 +212,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   TextFormField(
                     controller: bioController,
                     decoration: const InputDecoration(labelText: 'Bio'),
+                    maxLength: 100,
                     maxLines: 3,
                   ),
                 ],
@@ -288,14 +289,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 subtitle: const Text('Receive updates via email'),
                 value: _emailNotifications,
                 onChanged: (v) => setSheetState(() => _emailNotifications = v),
-                activeColor: AppColors.primary,
+                activeThumbColor: AppColors.primary,
               ),
               SwitchListTile(
                 title: const Text('Push Notifications'),
                 subtitle: const Text('Receive push notifications'),
                 value: _pushNotifications,
                 onChanged: (v) => setSheetState(() => _pushNotifications = v),
-                activeColor: AppColors.primary,
+                activeThumbColor: AppColors.primary,
               ),
               const SizedBox(height: 16),
               SizedBox(
@@ -339,7 +340,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 subtitle: const Text('Allow others to see your profile'),
                 value: _profileVisible,
                 onChanged: (v) => setSheetState(() => _profileVisible = v),
-                activeColor: AppColors.primary,
+                activeThumbColor: AppColors.primary,
               ),
               const SizedBox(height: 16),
               SizedBox(
@@ -505,7 +506,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 title: const Text('Dark Mode'),
                 value: themeProvider.isDark,
                 onChanged: (v) => themeProvider.toggleTheme(v),
-                activeColor: AppColors.primary,
+                activeThumbColor: AppColors.primary,
               );
             },
           ),

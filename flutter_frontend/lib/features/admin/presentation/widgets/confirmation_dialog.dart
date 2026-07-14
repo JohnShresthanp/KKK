@@ -40,14 +40,14 @@ class ConfirmationDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.surfaceFor(context),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(title, style: const TextStyle(color: AppColors.textPrimary)),
-      content: Text(message, style: const TextStyle(color: AppColors.textSecondary)),
+      title: Text(title, style: TextStyle(color: AppColors.textPrimaryFor(context))),
+      content: Text(message, style: TextStyle(color: AppColors.textSecondaryFor(context))),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
+          child: Text('Cancel', style: TextStyle(color: AppColors.textSecondaryFor(context))),
         ),
         TextButton(
           onPressed: onConfirm,

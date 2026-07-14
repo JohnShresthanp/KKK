@@ -1,9 +1,6 @@
 import { prisma } from '../../lib/prisma.js';
 import * as mediaService from './media.service.js';
-
-const asyncController = (handler) => (req, res, next) => {
-  Promise.resolve(handler(req, res, next)).catch(next);
-};
+import { asyncController } from '../../utils/asyncController.js';
 
 export const search = asyncController(async (req, res) => {
   const { q, page, limit } = req.query;

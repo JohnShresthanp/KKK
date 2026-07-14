@@ -54,7 +54,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
           : _error != null
               ? Center(child: Text(_error!))
               : SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -68,11 +68,11 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                               height: 200,
                               width: 140,
                               fit: BoxFit.cover,
-                              placeholder: (_, __) => Container(color: AppColors.shimmerBase),
-                              errorWidget: (_, __, ___) => Container(
+                              placeholder: (_, _) => Container(color: AppColors.shimmerBase),
+                              errorWidget: (_, _, _) => Container(
                                 color: AppColors.shimmerBase,
                                 height: 200,
-                                child: const Icon(Icons.person, color: AppColors.textHint),
+                                child: Icon(Icons.person, color: AppColors.textHintFor(context)),
                               ),
                             ),
                           ),
@@ -85,16 +85,16 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                                   _person?['name'] as String? ?? '',
                                   style: Theme.of(context).textTheme.displaySmall,
                                 ),
-                                const SizedBox(height: 8),
+                                SizedBox(height: 8),
                                 Text(
                                   'Known for: ${_person?['known_for_department'] as String? ?? 'N/A'}',
-                                  style: const TextStyle(color: AppColors.textSecondary),
+                                  style: TextStyle(color: AppColors.textSecondaryFor(context)),
                                 ),
-                                const SizedBox(height: 4),
+                                SizedBox(height: 4),
                                 if (_person?['birthday'] != null)
                                   Text(
                                     'Born: ${_person!['birthday']}',
-                                    style: const TextStyle(color: AppColors.textSecondary),
+                                    style: TextStyle(color: AppColors.textSecondaryFor(context)),
                                   ),
                               ],
                             ),
@@ -104,10 +104,10 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                       if (_person?['biography'] != null && (_person!['biography'] as String).isNotEmpty) ...[
                         const SizedBox(height: 24),
                         Text('Biography', style: Theme.of(context).textTheme.displaySmall),
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         Text(
                           _person!['biography'] as String,
-                          style: const TextStyle(color: AppColors.textSecondary, height: 1.5),
+                          style: TextStyle(color: AppColors.textSecondaryFor(context), height: 1.5),
                         ),
                       ],
                       const SizedBox(height: 24),
@@ -124,7 +124,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                               onTap: () => context.push('/movies/${credit.id}'),
                               child: Container(
                                 width: 120,
-                                margin: const EdgeInsets.only(right: 8),
+                                margin: EdgeInsets.only(right: 8),
                                 child: Column(
                                   children: [
                                     ClipRRect(
@@ -134,10 +134,10 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                                         height: 160,
                                         width: 120,
                                         fit: BoxFit.cover,
-                                        placeholder: (_, __) => Container(color: AppColors.shimmerBase),
-                                        errorWidget: (_, __, ___) => Container(
+                                        placeholder: (_, _) => Container(color: AppColors.shimmerBase),
+                                        errorWidget: (_, _, _) => Container(
                                           color: AppColors.shimmerBase,
-                                          child: const Icon(Icons.movie, color: AppColors.textHint),
+                                          child: Icon(Icons.movie, color: AppColors.textHintFor(context)),
                                         ),
                                       ),
                                     ),

@@ -1,4 +1,3 @@
-import { ApiError } from '../../utils/apiError.js';
 import {
     addNepaliMovieCast,
     createNepaliMovie,
@@ -17,18 +16,7 @@ import {
     updateNepaliMovie
 } from './movie.service.js';
 import { getMovieReviews } from '../reviews/review.service.js';
-
-const asyncController = (handler) => async (req, res, next) => {
-    try {
-        await handler(req, res, next);
-    } catch (error) {
-        if (error.response?.status) {
-            return next(new ApiError(error.response.status, error.response.data?.status_message || error.message));
-        }
-
-        next(error);
-    }
-};
+import { asyncController } from '../../utils/asyncController.js';
 
 export const syncTmdbMovie = asyncController(async (req, res) => {
     const movie = await syncTmdbMovieById(req.params.tmdb_id);

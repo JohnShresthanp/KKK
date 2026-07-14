@@ -87,15 +87,15 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
       body: _provider.isLoading
           ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
           : _provider.reportedReviews.isEmpty
-              ? const Center(
-                  child: Text('No reported reviews', style: TextStyle(color: AppColors.textSecondary)),
+              ? Center(
+                  child: Text('No reported reviews', style: TextStyle(color: AppColors.textSecondaryFor(context))),
                 )
               : RefreshIndicator(
                   onRefresh: _provider.loadReportedReviews,
                   child: ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: _provider.reportedReviews.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) => _buildReportCard(_provider.reportedReviews[index]),
                   ),
                 ),
@@ -139,10 +139,10 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             report.reviewContent,
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
+            style: TextStyle(color: AppColors.textPrimaryFor(context), fontSize: 14),
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
           ),
@@ -155,10 +155,10 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                 report.reportReason,
                 style: const TextStyle(color: AppColors.error, fontSize: 12),
               ),
-              const Spacer(),
+              Spacer(),
               Text(
                 'Reported by ${report.reporterName}',
-                style: const TextStyle(color: AppColors.textHint, fontSize: 11),
+                style: TextStyle(color: AppColors.textHintFor(context), fontSize: 11),
               ),
             ],
           ),

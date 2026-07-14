@@ -52,22 +52,22 @@ class _ModeratorFlaggedUsersScreenState extends State<ModeratorFlaggedUsersScree
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Flagged Users'),
+        title: Text('Flagged Users'),
         backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
+        foregroundColor: AppColors.textPrimaryFor(context),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.accent))
+          ? Center(child: CircularProgressIndicator(color: AppColors.accent))
           : _flaggedUsers.isEmpty
               ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.person_off_outlined, size: 64, color: AppColors.textSecondary),
-                      const SizedBox(height: 16),
+                      Icon(Icons.person_off_outlined, size: 64, color: AppColors.textSecondaryFor(context)),
+                      SizedBox(height: 16),
                       Text(
                         'No flagged users',
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
+                        style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 16),
                       ),
                     ],
                   ),
@@ -89,10 +89,10 @@ class _ModeratorFlaggedUsersScreenState extends State<ModeratorFlaggedUsersScree
 
   Widget _buildUserCard(Map<String, dynamic> user) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
+      margin: EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceFor(context),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -102,24 +102,24 @@ class _ModeratorFlaggedUsersScreenState extends State<ModeratorFlaggedUsersScree
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundColor: AppColors.surface,
+                backgroundColor: AppColors.surfaceFor(context),
                 child: Text(
                   (user['username'] ?? 'U')[0].toUpperCase(),
-                  style: const TextStyle(color: AppColors.textPrimary, fontSize: 18),
+                  style: TextStyle(color: AppColors.textPrimaryFor(context), fontSize: 18),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       user['username'] ?? '',
-                      style: const TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: AppColors.textPrimaryFor(context), fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                     Text(
                       user['email'] ?? '',
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                      style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13),
                     ),
                   ],
                 ),
@@ -127,7 +127,7 @@ class _ModeratorFlaggedUsersScreenState extends State<ModeratorFlaggedUsersScree
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.orange.withOpacity(0.15),
+                  color: Colors.orange.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Text('FLAGGED', style: TextStyle(color: Colors.orange, fontSize: 11, fontWeight: FontWeight.w600)),
@@ -170,7 +170,7 @@ class _ModeratorFlaggedUsersScreenState extends State<ModeratorFlaggedUsersScree
                     child: const Text('Unflag', style: TextStyle(fontSize: 13)),
                   ),
                 ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Expanded(
                 child: OutlinedButton(
                   onPressed: () {
@@ -180,8 +180,8 @@ class _ModeratorFlaggedUsersScreenState extends State<ModeratorFlaggedUsersScree
                     }
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.textSecondary,
-                    side: const BorderSide(color: AppColors.textSecondary),
+                    foregroundColor: AppColors.textSecondaryFor(context),
+                    side: BorderSide(color: AppColors.textSecondaryFor(context)),
                   ),
                   child: const Text('View Profile', style: TextStyle(fontSize: 13)),
                 ),

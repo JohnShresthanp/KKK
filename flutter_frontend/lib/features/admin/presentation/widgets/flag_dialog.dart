@@ -62,14 +62,14 @@ class _FlagDialogState extends State<FlagDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.surfaceFor(context),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: const Text('Flag Review', style: TextStyle(color: AppColors.textPrimary)),
+      title: Text('Flag Review', style: TextStyle(color: AppColors.textPrimaryFor(context))),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Reason', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+          Text('Reason', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -82,22 +82,22 @@ class _FlagDialogState extends State<FlagDialog> {
               value: _selectedReason,
               isExpanded: true,
               dropdownColor: AppColors.surface,
-              underline: const SizedBox(),
-              style: const TextStyle(color: AppColors.textPrimary),
+              underline: SizedBox(),
+              style: TextStyle(color: AppColors.textPrimaryFor(context)),
               items: _reasons.map((r) => DropdownMenuItem(value: r, child: Text(r))).toList(),
               onChanged: (v) => setState(() => _selectedReason = v ?? _selectedReason),
             ),
           ),
-          const SizedBox(height: 14),
-          const Text('Note (optional)', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
-          const SizedBox(height: 8),
+          SizedBox(height: 14),
+          Text('Note (optional)', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
+          SizedBox(height: 8),
           TextField(
             controller: _noteController,
             maxLines: 3,
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textPrimaryFor(context)),
             decoration: InputDecoration(
               hintText: 'Add a note...',
-              hintStyle: const TextStyle(color: AppColors.textHint),
+              hintStyle: TextStyle(color: AppColors.textHintFor(context)),
               filled: true,
               fillColor: AppColors.inputFill,
               border: OutlineInputBorder(
@@ -115,7 +115,7 @@ class _FlagDialogState extends State<FlagDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
+          child: Text('Cancel', style: TextStyle(color: AppColors.textSecondaryFor(context))),
         ),
         SizedBox(
           width: 100,

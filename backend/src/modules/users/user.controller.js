@@ -11,14 +11,7 @@ import {
     updateGenrePreferences,
     updateMyProfile
 } from './user.service.js';
-
-const asyncController = (handler) => async (req, res, next) => {
-    try {
-        await handler(req, res, next);
-    } catch (error) {
-        next(error);
-    }
-};
+import { asyncController } from '../../utils/asyncController.js';
 
 export const show = asyncController(async (req, res) => {
     const profile = await getPublicProfile(req.params.username, req.user?.id);

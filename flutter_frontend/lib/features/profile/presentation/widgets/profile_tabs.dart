@@ -24,6 +24,7 @@ class ProfileTabs extends StatelessWidget {
               child: GestureDetector(
                 onTap: () => onTabChanged(index),
                 child: _buildTab(
+                  context,
                   _tabs[index],
                   selectedIndex == index,
                 ),
@@ -34,13 +35,13 @@ class ProfileTabs extends StatelessWidget {
         const SizedBox(height: 8),
         Container(
           height: 1,
-          color: ProfileTheme.divider,
+          color: ProfileTheme.divider(context),
         ),
       ],
     );
   }
 
-  Widget _buildTab(String label, bool isSelected) {
+  Widget _buildTab(BuildContext context, String label, bool isSelected) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -49,7 +50,7 @@ class ProfileTabs extends StatelessWidget {
           style: GoogleFonts.inter(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-            color: isSelected ? ProfileTheme.primaryText : ProfileTheme.greyText,
+            color: isSelected ? ProfileTheme.primaryText(context) : ProfileTheme.greyText(context),
             letterSpacing: 1.5,
           ),
         ),
@@ -59,7 +60,7 @@ class ProfileTabs extends StatelessWidget {
           height: 2,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: isSelected ? ProfileTheme.accentGreen : Colors.transparent,
+            color: isSelected ? ProfileTheme.accentGold : Colors.transparent,
             borderRadius: BorderRadius.circular(1),
           ),
         ),

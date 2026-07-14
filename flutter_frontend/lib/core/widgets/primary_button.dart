@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_frontend/core/theme/colors.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -24,8 +23,8 @@ class PrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor ?? AppColors.primary,
-          disabledBackgroundColor: AppColors.primary.withOpacity(0.5),
+          backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.primary,
+          disabledBackgroundColor: (backgroundColor ?? Theme.of(context).colorScheme.primary).withValues(alpha: 0.5),
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),

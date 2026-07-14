@@ -60,22 +60,22 @@ class _FeedScreenState extends State<FeedScreen> {
                     : RefreshIndicator(
                         onRefresh: _loadCurated,
                         child: _curatedLists.isEmpty
-                            ? const Center(
+                            ? Center(
                                 child: Padding(
                                   padding: EdgeInsets.all(32),
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(Icons.auto_awesome, size: 48, color: AppColors.textHint),
+                                      Icon(Icons.auto_awesome, size: 48, color: AppColors.textHintFor(context)),
                                       SizedBox(height: 16),
                                       Text(
                                         'No curated collections yet',
-                                        style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
+                                        style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 16),
                                       ),
                                       SizedBox(height: 8),
                                       Text(
                                         'Check back later for moderator-curated picks',
-                                        style: TextStyle(color: AppColors.textHint, fontSize: 13),
+                                        style: TextStyle(color: AppColors.textHintFor(context), fontSize: 13),
                                       ),
                                     ],
                                   ),
@@ -116,11 +116,11 @@ class _FeedScreenState extends State<FeedScreen> {
                       width: double.infinity,
                       height: 160,
                       fit: BoxFit.cover,
-                      placeholder: (_, __) => Container(
+                      placeholder: (_, _) => Container(
                         height: 160,
                         color: AppColors.shimmerBase,
                       ),
-                      errorWidget: (_, __, ___) => _buildPlaceholderCover(),
+                      errorWidget: (_, _, _) => _buildPlaceholderCover(),
                     ),
                   )
                 : _buildPlaceholderCover(),
@@ -150,31 +150,31 @@ class _FeedScreenState extends State<FeedScreen> {
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   if (list.description != null && list.description!.isNotEmpty) ...[
-                    const SizedBox(height: 6),
+                    SizedBox(height: 6),
                     Text(
                       list.description!,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                      style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13),
                     ),
                   ],
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   Row(
                     children: [
-                      Icon(Icons.movie, size: 14, color: AppColors.textSecondary),
-                      const SizedBox(width: 4),
+                      Icon(Icons.movie, size: 14, color: AppColors.textSecondaryFor(context)),
+                      SizedBox(width: 4),
                       Text('$movieCount movies',
-                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                      const SizedBox(width: 16),
-                      const Icon(Icons.person_outline, size: 14, color: AppColors.textSecondary),
-                      const SizedBox(width: 4),
+                          style: TextStyle(fontSize: 12, color: AppColors.textSecondaryFor(context))),
+                      SizedBox(width: 16),
+                      Icon(Icons.person_outline, size: 14, color: AppColors.textSecondaryFor(context)),
+                      SizedBox(width: 4),
                       Text(list.username ?? 'Moderator',
-                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          style: TextStyle(fontSize: 12, color: AppColors.textSecondaryFor(context))),
                       const Spacer(),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.15),
+                          color: AppColors.primary.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: const Text('Open List',
@@ -198,16 +198,23 @@ class _FeedScreenState extends State<FeedScreen> {
   Widget _buildPlaceholderCover() {
     return Container(
       height: 160,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.primary, AppColors.surface],
+          colors: [
+            Theme.of(context).colorScheme.primary,
+            Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
       ),
-      child: const Center(
-        child: Icon(Icons.movie_filter, color: Colors.white54, size: 48),
+      child: Center(
+        child: Icon(
+          Icons.movie_filter,
+          color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.54),
+          size: 48,
+        ),
       ),
     );
   }

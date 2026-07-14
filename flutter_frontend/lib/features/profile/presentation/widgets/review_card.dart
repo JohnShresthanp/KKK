@@ -26,20 +26,20 @@ class ReviewCard extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: ProfileTheme.secondarySurface,
+          color: ProfileTheme.secondarySurface(context),
           borderRadius: BorderRadius.circular(ProfileTheme.cardBorderRadius),
           border: Border.all(
-            color: ProfileTheme.divider,
+            color: ProfileTheme.divider(context),
             width: 1,
           ),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildPoster(),
+            _buildPoster(context),
             const SizedBox(width: 12),
             Expanded(
-              child: _buildContent(),
+              child: _buildContent(context),
             ),
           ],
         ),
@@ -47,7 +47,7 @@ class ReviewCard extends StatelessWidget {
     );
   }
 
-  Widget _buildPoster() {
+  Widget _buildPoster(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
       child: CachedNetworkImage(
@@ -55,24 +55,24 @@ class ReviewCard extends StatelessWidget {
         width: 60,
         height: 90,
         fit: BoxFit.cover,
-        placeholder: (_, __) => Container(
+        placeholder: (_, _) => Container(
           width: 60,
           height: 90,
-          color: ProfileTheme.background,
+          color: ProfileTheme.background(context),
           child: const Center(
             child: CircularProgressIndicator(
-              color: ProfileTheme.accentGreen,
+              color: ProfileTheme.accentGold,
               strokeWidth: 2,
             ),
           ),
         ),
-        errorWidget: (_, __, ___) => Container(
+        errorWidget: (_, _, _) => Container(
           width: 60,
           height: 90,
-          color: ProfileTheme.background,
-          child: const Icon(
+          color: ProfileTheme.background(context),
+          child: Icon(
             Icons.movie_outlined,
-            color: ProfileTheme.greyText,
+            color: ProfileTheme.greyText(context),
             size: 24,
           ),
         ),
@@ -80,7 +80,7 @@ class ReviewCard extends StatelessWidget {
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -89,7 +89,7 @@ class ReviewCard extends StatelessWidget {
           style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: ProfileTheme.primaryText,
+            color: ProfileTheme.primaryText(context),
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -99,7 +99,7 @@ class ReviewCard extends StatelessWidget {
           children: [
             const Icon(
               Icons.star,
-              color: ProfileTheme.accentGreen,
+              color: ProfileTheme.accentGold,
               size: 14,
             ),
             const SizedBox(width: 4),
@@ -108,7 +108,7 @@ class ReviewCard extends StatelessWidget {
               style: GoogleFonts.inter(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: ProfileTheme.accentGreen,
+                color: ProfileTheme.accentGold,
               ),
             ),
           ],
@@ -118,7 +118,7 @@ class ReviewCard extends StatelessWidget {
           movie.review,
           style: GoogleFonts.inter(
             fontSize: 13,
-            color: ProfileTheme.secondaryText,
+            color: ProfileTheme.secondaryText(context),
             height: 1.4,
           ),
           maxLines: 3,

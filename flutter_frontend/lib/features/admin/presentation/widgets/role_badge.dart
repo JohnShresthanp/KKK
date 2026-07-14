@@ -4,14 +4,14 @@ import 'package:flutter_frontend/core/theme/colors.dart';
 class RoleBadge extends StatelessWidget {
   final String role;
 
-  const RoleBadge({super.key, required this.role});
+  RoleBadge({super.key, required this.role});
 
   @override
   Widget build(BuildContext context) {
     final (label, color) = switch (role) {
       'super_admin' || 'admin' => ('Admin', AppColors.primary),
       'moderator' => ('Moderator', AppColors.warning),
-      _ => ('User', AppColors.textSecondary),
+      _ => ('User', AppColors.textSecondaryFor(context)),
     };
 
     return Container(

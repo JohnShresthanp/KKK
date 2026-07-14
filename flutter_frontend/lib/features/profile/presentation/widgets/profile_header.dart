@@ -35,41 +35,53 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: ProfileTheme.pagePadding),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildAvatar(),
-          const SizedBox(height: 12),
-          Text(
-            username,
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: ProfileTheme.primaryText,
-            ),
-          ),
-          if (bio != null && bio!.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(
-              bio!,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                color: ProfileTheme.greyText,
+          _buildAvatar(context),
+          const SizedBox(width: 20),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8, top: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    username,
+                    style: GoogleFonts.inter(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: ProfileTheme.primaryText(context),
+                    ),
+                  ),
+                  if (bio != null && bio!.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      bio!,
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        height: 1.4,
+                        color: ProfileTheme.greyText(context),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-          ],
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildAvatar() {
+  Widget _buildAvatar(BuildContext context) {
     final fullUrl = _getFullAvatarUrl();
     return Container(
-      width: 100,
-      height: 100,
+      width: 72,
+      height: 72,
       decoration: const BoxDecoration(
         shape: BoxShape.circle,
       ),
@@ -78,31 +90,30 @@ class ProfileHeader extends StatelessWidget {
             ? CachedNetworkImage(
                 imageUrl: fullUrl,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => _buildFallbackAvatar(),
-                errorWidget: (_, __, ___) => _buildFallbackAvatar(),
+                placeholder: (_, _) => _buildFallbackAvatar(context),
+                errorWidget: (_, _, _) => _buildFallbackAvatar(context),
               )
-            : _buildFallbackAvatar(),
+            : _buildFallbackAvatar(context),
       ),
     );
   }
 
-  Widget _buildFallbackAvatar() {
+  Widget _buildFallbackAvatar(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: ProfileTheme.secondarySurface,
+        color: ProfileTheme.secondarySurface(context),
       ),
       child: Center(
         child: Text(
           username.isNotEmpty ? username[0].toUpperCase() : '?',
           style: GoogleFonts.inter(
-            fontSize: 24,
+            fontSize: 22,
             fontWeight: FontWeight.w700,
-            color: ProfileTheme.accentGreen,
+            color: ProfileTheme.accentGold,
           ),
         ),
       ),
     );
   }
-
 }

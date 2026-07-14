@@ -89,21 +89,21 @@ class _GenreSelectionScreenState extends State<GenreSelectionScreen> {
               size: 60,
               color: AppColors.primary,
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
             Text(
               'What genres do you like?',
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                color: AppColors.textPrimary,
+                color: AppColors.textPrimaryFor(context),
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 8),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: EdgeInsets.symmetric(horizontal: 40),
               child: Text(
                 'Pick at least 3 to personalize your recommendations',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: AppColors.textSecondaryFor(context),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -146,16 +146,16 @@ class _GenreSelectionScreenState extends State<GenreSelectionScreen> {
                               genre['icon'] as IconData,
                               color: isSelected
                                   ? AppColors.primary
-                                  : AppColors.textSecondary,
+                                  : AppColors.textSecondaryFor(context),
                               size: 22,
                             ),
-                            const SizedBox(height: 4),
+                            SizedBox(height: 4),
                             Text(
                               genre['name'] as String,
                               style: TextStyle(
                                 color: isSelected
                                     ? AppColors.primary
-                                    : AppColors.textSecondary,
+                                    : AppColors.textSecondaryFor(context),
                                 fontSize: 12,
                                 fontWeight: isSelected
                                     ? FontWeight.bold
@@ -187,11 +187,11 @@ class _GenreSelectionScreenState extends State<GenreSelectionScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        disabledBackgroundColor: AppColors.surface,
-                        disabledForegroundColor: AppColors.textHint,
+                        disabledBackgroundColor: Theme.of(context).inputDecorationTheme.fillColor,
+                        disabledForegroundColor: AppColors.textHintFor(context),
                       ),
                       child: _isSaving
-                          ? const SizedBox(
+                          ? SizedBox(
                               height: 20,
                               width: 20,
                               child: CircularProgressIndicator(
@@ -219,9 +219,9 @@ class _GenreSelectionScreenState extends State<GenreSelectionScreen> {
                       await prefs.setBool(_onboardingSeenKey, true);
                       if (mounted) context.go('/home');
                     },
-                    child: const Text(
+                    child: Text(
                       'Skip for now',
-                      style: TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColors.textSecondaryFor(context)),
                     ),
                   ),
                 ],

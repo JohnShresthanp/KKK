@@ -21,7 +21,7 @@ class UserCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: AppColors.cardBackground,
           borderRadius: BorderRadius.circular(12),
@@ -36,12 +36,12 @@ class UserCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 22,
-                  backgroundColor: AppColors.surface,
+                  backgroundColor: AppColors.surfaceFor(context),
                   backgroundImage: user.avatarUrl != null && user.avatarUrl!.isNotEmpty
                       ? CachedNetworkImageProvider(user.avatarUrl!)
                       : null,
                   child: user.avatarUrl == null || user.avatarUrl!.isEmpty
-                      ? const Icon(Icons.person, color: AppColors.textSecondary, size: 22)
+                      ? Icon(Icons.person, color: AppColors.textSecondaryFor(context), size: 22)
                       : null,
                 ),
                 const SizedBox(width: 12),
@@ -51,8 +51,8 @@ class UserCard extends StatelessWidget {
                     children: [
                       Text(
                         user.username,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
+                        style: TextStyle(
+                          color: AppColors.textPrimaryFor(context),
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
                         ),
@@ -60,8 +60,8 @@ class UserCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         user.email,
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
+                        style: TextStyle(
+                          color: AppColors.textSecondaryFor(context),
                           fontSize: 12,
                         ),
                         overflow: TextOverflow.ellipsis,

@@ -39,15 +39,15 @@ class _ModeratorFlaggedReviewsScreenState extends State<ModeratorFlaggedReviewsS
       body: _provider.isLoading
           ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
           : _provider.flaggedReviews.isEmpty
-              ? const Center(
-                  child: Text('No flagged reviews', style: TextStyle(color: AppColors.textSecondary)),
+              ? Center(
+                  child: Text('No flagged reviews', style: TextStyle(color: AppColors.textSecondaryFor(context))),
                 )
               : RefreshIndicator(
                   onRefresh: _provider.loadFlaggedReviews,
                   child: ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: _provider.flaggedReviews.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) => _buildCard(_provider.flaggedReviews[index]),
                   ),
                 ),
@@ -92,17 +92,17 @@ class _ModeratorFlaggedReviewsScreenState extends State<ModeratorFlaggedReviewsS
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             review.reviewContent,
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
+            style: TextStyle(color: AppColors.textPrimaryFor(context), fontSize: 14),
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             'By ${review.reviewerName}',
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 12),
           ),
         ],
       ),

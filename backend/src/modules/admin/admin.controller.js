@@ -27,14 +27,7 @@ import {
     updateMovie,
     warnUser
 } from './admin.service.js';
-
-const asyncController = (handler) => async (req, res, next) => {
-    try {
-        await handler(req, res, next);
-    } catch (error) {
-        next(error);
-    }
-};
+import { asyncController } from '../../utils/asyncController.js';
 
 export const users = asyncController(async (req, res) => {
     const result = await listAdminUsers(req.query);

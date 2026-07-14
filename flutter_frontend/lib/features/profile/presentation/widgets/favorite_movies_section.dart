@@ -32,15 +32,15 @@ class FavoriteMoviesSection extends StatelessWidget {
             children: [
               Text(
                 '♡ $title',
-                style: ProfileTheme.sectionTitle,
+                style: ProfileTheme.sectionTitle(context),
               ),
               if (showAll && allMovies != null && allMovies!.isNotEmpty)
                 GestureDetector(
                   onTap: () => _showAllMovies(context),
                   child: Text(
                     'ALL',
-                    style: ProfileTheme.sectionTitle.copyWith(
-                      color: ProfileTheme.accentGreen,
+                    style: ProfileTheme.sectionTitle(context).copyWith(
+                      color: ProfileTheme.accentGold,
                       fontSize: 12,
                     ),
                   ),
@@ -57,7 +57,7 @@ class FavoriteMoviesSection extends StatelessWidget {
               horizontal: ProfileTheme.pagePadding,
             ),
             itemCount: movies.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
             itemBuilder: (context, index) {
               final movie = movies[index];
               return MoviePosterCard(
@@ -80,7 +80,7 @@ class FavoriteMoviesSection extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: ProfileTheme.background,
+      backgroundColor: ProfileTheme.background(context),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -96,7 +96,7 @@ class FavoriteMoviesSection extends StatelessWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: ProfileTheme.greyText,
+                color: ProfileTheme.greyText(context),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -107,10 +107,10 @@ class FavoriteMoviesSection extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: ProfileTheme.sectionTitle.copyWith(fontSize: 16),
+                    style: ProfileTheme.sectionTitle(context).copyWith(fontSize: 16),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close, color: ProfileTheme.greyText),
+                    icon: Icon(Icons.close, color: ProfileTheme.greyText(context)),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -149,9 +149,9 @@ class FavoriteMoviesSection extends StatelessWidget {
                           movie.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
-                            color: ProfileTheme.primaryText,
+                            color: ProfileTheme.primaryText(context),
                           ),
                         ),
                       ],

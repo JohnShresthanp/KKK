@@ -25,6 +25,6 @@ extension DateTimeExtensions on DateTime {
     } else if (diff.inDays < 7) {
       return '${diff.inDays}d ago';
     }
-    return '${day}/${month}/${year}';
+    return '$day/$month/$year';
   }
 }

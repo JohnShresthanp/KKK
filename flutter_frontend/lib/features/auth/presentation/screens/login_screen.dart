@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_frontend/core/theme/colors.dart';
 import 'package:flutter_frontend/core/widgets/primary_button.dart';
 import 'package:flutter_frontend/core/widgets/app_textfield.dart';
@@ -92,11 +91,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           fontWeight: FontWeight.bold,
                         ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     _isLogin ? 'Welcome back' : 'Create your account',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryFor(context),
                         ),
                   ),
                   const SizedBox(height: 48),
@@ -180,16 +179,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       const Expanded(child: Divider(color: AppColors.border)),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
                           'OR',
-                          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                          style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 12),
                         ),
                       ),
                       const Expanded(child: Divider(color: AppColors.border)),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
@@ -204,10 +203,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           }
                         }
                       },
-                      icon: const Icon(Icons.g_mobiledata, size: 24, color: AppColors.textPrimary),
-                      label: const Text(
+                      icon: Icon(Icons.g_mobiledata, size: 24, color: AppColors.textPrimaryFor(context)),
+                      label: Text(
                         'Continue with Google',
-                        style: TextStyle(color: AppColors.textPrimary),
+                        style: TextStyle(color: AppColors.textPrimaryFor(context)),
                       ),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),

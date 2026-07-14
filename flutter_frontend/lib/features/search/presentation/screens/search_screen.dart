@@ -51,10 +51,10 @@ class _SearchScreenState extends State<SearchScreen> {
         title: TextField(
           controller: _searchController,
           autofocus: true,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
           decoration: InputDecoration(
             hintText: 'Search movies, people...',
-            hintStyle: const TextStyle(color: AppColors.textHint),
+            hintStyle: TextStyle(color: AppColors.textHintFor(context)),
             border: InputBorder.none,
             suffixIcon: IconButton(
               icon: const Icon(Icons.search),
@@ -70,7 +70,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const LoadingIndicator();
+      return LoadingIndicator();
     }
 
     if (!_hasSearched) {
@@ -78,11 +78,11 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.search, size: 80, color: AppColors.textHint),
-            const SizedBox(height: 16),
+            Icon(Icons.search, size: 80, color: AppColors.textHintFor(context)),
+            SizedBox(height: 16),
             Text(
               'Search for your favorite movies',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondaryFor(context)),
             ),
           ],
         ),
@@ -90,8 +90,8 @@ class _SearchScreenState extends State<SearchScreen> {
     }
 
     if (_results.isEmpty) {
-      return const Center(
-        child: Text('No results found', style: TextStyle(color: AppColors.textSecondary)),
+      return Center(
+        child: Text('No results found', style: TextStyle(color: AppColors.textSecondaryFor(context))),
       );
     }
 

@@ -8,14 +8,7 @@ import {
     toggleReviewLike,
     updateReview
 } from './review.service.js';
-
-const asyncController = (handler) => async (req, res, next) => {
-    try {
-        await handler(req, res, next);
-    } catch (error) {
-        next(error);
-    }
-};
+import { asyncController } from '../../utils/asyncController.js';
 
 export const create = asyncController(async (req, res) => {
     const review = await createReview({ userId: req.user.id, body: req.body });

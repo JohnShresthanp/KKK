@@ -44,17 +44,17 @@ class DashboardStatCard extends StatelessWidget {
                 children: [
                   Text(
                     value,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
+                      color: AppColors.textPrimaryFor(context),
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      color: AppColors.textSecondaryFor(context),
                       fontSize: 13,
                     ),
                   ),
@@ -62,7 +62,7 @@ class DashboardStatCard extends StatelessWidget {
               ),
             ),
             if (onTap != null)
-              const Icon(Icons.chevron_right, color: AppColors.textHint, size: 20),
+              Icon(Icons.chevron_right, color: AppColors.textHintFor(context), size: 20),
           ],
         ),
       ),

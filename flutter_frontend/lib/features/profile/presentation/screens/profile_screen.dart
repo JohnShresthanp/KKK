@@ -47,7 +47,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _listsLoading = false;
   List<dynamic> _systemLists = [];
   bool _isModerator = false;
-  bool _isUserFlagged = false;
+  final bool _isUserFlagged = false;
 
   @override
   void initState() {
@@ -173,20 +173,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _flagUser() async {
-    if (_user == null || _user!.id == null) return;
+    if (_user == null) return;
 
     final reasonController = TextEditingController();
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1D2228),
-        title: const Text('Flag User', style: TextStyle(color: Colors.white)),
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
+        title: Text('Flag User', style: TextStyle(color: Theme.of(context).textTheme.titleLarge?.color)),
         content: TextField(
           controller: reasonController,
-          style: const TextStyle(color: Colors.white),
-          decoration: const InputDecoration(
+          style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
+          decoration: InputDecoration(
             hintText: 'Reason for flagging...',
-            hintStyle: TextStyle(color: Colors.grey),
+            hintStyle: TextStyle(color: AppColors.textHintFor(context)),
             border: OutlineInputBorder(),
           ),
           maxLines: 3,
@@ -269,17 +269,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1D2228),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: const Text('Create New List', style: TextStyle(color: Colors.white)),
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        contentPadding: const EdgeInsets.all(24.0),
+        title: Text('Create New List', style: TextStyle(
+          color: Theme.of(context).textTheme.titleLarge?.color,
+          fontWeight: FontWeight.w600,
+          fontSize: 20,
+        )),
         content: TextField(
           controller: controller,
           autofocus: true,
-          style: const TextStyle(color: Colors.white),
-          decoration: const InputDecoration(
+          style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
+          decoration: InputDecoration(
             hintText: 'List name',
-            hintStyle: TextStyle(color: Colors.grey),
-            border: OutlineInputBorder(),
+            hintStyle: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            filled: true,
+            fillColor: Theme.of(context).inputDecorationTheme.fillColor,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Theme.of(context).dividerTheme.color ?? Colors.grey.shade300),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1.5),
+            ),
           ),
           textCapitalization: TextCapitalization.sentences,
           onSubmitted: (value) async {
@@ -345,11 +360,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               isFollowLoading: _followLoading,
               onFollowToggle: _toggleFollow,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             StatsRow(
               films: _user?.reviewCount ?? 0,
               following: _user?.followingCount ?? 0,
               followers: _user?.followerCount ?? 0,
+              reviews: _user?.reviewCount ?? 0,
               onFollowingTap: () {
                 final username = _user?.username;
                 if (username != null) {
@@ -404,12 +420,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final liked = _getFavoriteMovies();
     final allMovies = [...watched, ...liked];
     if (allMovies.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 32),
           child: Text(
             'No watched films yet',
-            style: TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColors.textSecondaryFor(context)),
           ),
         ),
       );
@@ -421,7 +437,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           padding: const EdgeInsets.symmetric(horizontal: ProfileTheme.pagePadding),
           child: Text(
             'ALL WATCHED FILMS',
-            style: ProfileTheme.sectionTitle,
+            style: ProfileTheme.sectionTitle(context),
           ),
         ),
         const SizedBox(height: 12),
@@ -457,9 +473,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     movie.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
-                      color: AppColors.textPrimary,
+                      color: AppColors.textPrimaryFor(context),
                     ),
                   ),
                 ],
@@ -490,9 +506,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+                border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -514,12 +530,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 16),
         if (_customLists.isEmpty)
-          const Center(
+          Center(
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 32),
               child: Text(
                 'No custom lists yet',
-                style: TextStyle(color: AppColors.textSecondary),
+                style: TextStyle(color: AppColors.textSecondaryFor(context)),
               ),
             ),
           )
@@ -529,7 +545,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: ProfileTheme.pagePadding),
             itemCount: _customLists.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final list = _customLists[index];
               return GestureDetector(
@@ -537,7 +553,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1D2228),
+                    color: AppColors.surfaceFor(context),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
@@ -546,7 +562,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.15),
+                          color: AppColors.primary.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Icon(
@@ -562,8 +578,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           children: [
                             Text(
                               list.name,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
+                              style: TextStyle(
+                                color: AppColors.textPrimaryFor(context),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -571,17 +587,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             const SizedBox(height: 4),
                             Text(
                               '${list.movieCount} movies',
-                              style: const TextStyle(
-                                color: AppColors.textSecondary,
+                              style: TextStyle(
+                                color: AppColors.textSecondaryFor(context),
                                 fontSize: 12,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.chevron_right,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryFor(context),
                       ),
                     ],
                   ),
@@ -603,12 +619,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       );
     }
     if (_watchlistMovies.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 32),
           child: Text(
             'No movies in watchlist',
-            style: TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColors.textSecondaryFor(context)),
           ),
         ),
       );
@@ -620,7 +636,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           padding: const EdgeInsets.symmetric(horizontal: ProfileTheme.pagePadding),
           child: Text(
             'MY WATCHLIST',
-            style: ProfileTheme.sectionTitle,
+            style: ProfileTheme.sectionTitle(context),
           ),
         ),
         const SizedBox(height: 12),
@@ -656,9 +672,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     movie.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
-                      color: AppColors.textPrimary,
+                      color: AppColors.textPrimaryFor(context),
                     ),
                   ),
                 ],
@@ -672,12 +688,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildDiaryView() {
     if (_reviews.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 32),
           child: Text(
             'No diary entries yet',
-            style: TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColors.textSecondaryFor(context)),
           ),
         ),
       );
@@ -704,7 +720,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           padding: const EdgeInsets.symmetric(horizontal: ProfileTheme.pagePadding),
           child: Text(
             'DIARY',
-            style: ProfileTheme.sectionTitle,
+            style: ProfileTheme.sectionTitle(context),
           ),
         ),
         const SizedBox(height: 12),
@@ -714,12 +730,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: ProfileTheme.pagePadding, vertical: 10),
-                color: AppColors.surface,
+                padding: EdgeInsets.symmetric(horizontal: ProfileTheme.pagePadding, vertical: 10),
+                color: AppColors.surfaceFor(context),
                 child: Text(
                   entry.key.toUpperCase(),
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
+                  style: TextStyle(
+                    color: AppColors.textSecondaryFor(context),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 1,
@@ -758,15 +774,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Center(
                 child: Text(
                   '$day',
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: AppColors.textPrimaryFor(context),
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
               child: Image.network(
@@ -774,11 +790,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 width: 40,
                 height: 56,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
+                errorBuilder: (_, _, _) => Container(
                   width: 40,
                   height: 56,
                   color: AppColors.shimmerBase,
-                  child: const Icon(Icons.movie, size: 16, color: AppColors.textHint),
+                  child: Icon(Icons.movie, size: 16, color: AppColors.textHintFor(context)),
                 ),
               ),
             ),
@@ -789,8 +805,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Text(
                     review.movieTitle ?? 'Movie',
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
+                    style: TextStyle(
+                      color: AppColors.textPrimaryFor(context),
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
@@ -805,10 +821,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           size: 14,
                         );
                       }),
-                      const SizedBox(width: 4),
+                      SizedBox(width: 4),
                       Icon(
                         review.isLiked ? Icons.favorite : Icons.favorite_border,
-                        color: review.isLiked ? AppColors.error : AppColors.textSecondary,
+                        color: review.isLiked ? AppColors.error : AppColors.textSecondaryFor(context),
                         size: 14,
                       ),
                     ],
@@ -841,7 +857,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 if (widget.username != null)
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: ProfileTheme.primaryText),
+                    icon: Icon(Icons.arrow_back, color: ProfileTheme.primaryText(context)),
                     onPressed: () => context.pop(),
                   )
                 else
@@ -849,8 +865,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const Spacer(),
                 Text(
                   _user?.username ?? '',
-                  style: const TextStyle(
-                    color: ProfileTheme.primaryText,
+                  style: TextStyle(
+                    color: ProfileTheme.primaryText(context),
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                   ),
@@ -858,7 +874,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const Spacer(),
                 if (widget.username == null)
                   IconButton(
-                    icon: const Icon(Icons.settings, color: ProfileTheme.primaryText),
+                    icon: Icon(Icons.settings, color: ProfileTheme.primaryText(context)),
                     onPressed: () async {
                       await context.push('/settings');
                       _loadProfile();
@@ -880,7 +896,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               child: SizedBox(
                                 width: 20,
                                 height: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: ProfileTheme.accentGreen),
+                                child: CircularProgressIndicator(strokeWidth: 2, color: ProfileTheme.accentGold),
                               ),
                             )
                           : TextButton(
@@ -890,14 +906,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                   side: BorderSide(
-                                    color: _isFollowing ? ProfileTheme.greyText : ProfileTheme.accentGreen,
+                                    color: _isFollowing ? ProfileTheme.greyText(context) : ProfileTheme.accentGold,
                                   ),
                                 ),
                               ),
                               child: Text(
                                 _isFollowing ? 'Following' : 'Follow',
                                 style: TextStyle(
-                                  color: _isFollowing ? ProfileTheme.primaryText : ProfileTheme.accentGreen,
+                                  color: _isFollowing ? ProfileTheme.primaryText(context) : ProfileTheme.accentGold,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -915,8 +931,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ? _buildErrorState()
                     : RefreshIndicator(
                         onRefresh: _loadProfile,
-                        color: ProfileTheme.accentGreen,
-                        backgroundColor: ProfileTheme.secondarySurface,
+                        color: ProfileTheme.accentGold,
+                        backgroundColor: ProfileTheme.secondarySurface(context),
                         child: CustomScrollView(
                           physics: const AlwaysScrollableScrollPhysics(
                             parent: BouncingScrollPhysics(),
@@ -954,9 +970,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
+            Icon(
               Icons.error_outline,
-              color: ProfileTheme.greyText,
+              color: ProfileTheme.greyText(context),
               size: 48,
             ),
             const SizedBox(height: 16),
@@ -964,7 +980,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               _error ?? 'Something went wrong',
               style: GoogleFonts.inter(
                 fontSize: 14,
-                color: ProfileTheme.secondaryText,
+                color: ProfileTheme.secondaryText(context),
               ),
               textAlign: TextAlign.center,
             ),
@@ -972,8 +988,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ElevatedButton(
               onPressed: _loadProfile,
               style: ElevatedButton.styleFrom(
-                backgroundColor: ProfileTheme.accentGreen,
-                foregroundColor: ProfileTheme.primaryText,
+                backgroundColor: ProfileTheme.accentGold,
+                foregroundColor: ProfileTheme.primaryText(context),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),

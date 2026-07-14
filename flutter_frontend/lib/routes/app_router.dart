@@ -12,7 +12,6 @@ import 'package:flutter_frontend/features/movies/presentation/screens/movie_deta
 import 'package:flutter_frontend/features/movies/presentation/screens/person_detail_screen.dart';
 import 'package:flutter_frontend/features/search/presentation/screens/search_screen.dart';
 import 'package:flutter_frontend/features/feed/presentation/screens/feed_screen.dart';
-import 'package:flutter_frontend/features/search/presentation/screens/search_screen.dart';
 import 'package:flutter_frontend/features/lists/presentation/screens/list_detail_screen.dart';
 import 'package:flutter_frontend/features/lists/presentation/screens/user_lists_screen.dart';
 import 'package:flutter_frontend/features/profile/presentation/screens/profile_screen.dart';

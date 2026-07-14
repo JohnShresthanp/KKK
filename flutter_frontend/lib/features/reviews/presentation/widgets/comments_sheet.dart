@@ -78,7 +78,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: AppColors.background,
+            color: AppColors.backgroundFor(context),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: Column(
@@ -127,9 +127,9 @@ class _CommentsSheetState extends State<CommentsSheet> {
                 child: _isLoading
                     ? const Center(child: CircularProgressIndicator())
                     : _error != null
-                        ? Center(child: Text(_error!, style: const TextStyle(color: AppColors.error)))
+                        ? Center(child: Text(_error!, style: TextStyle(color: AppColors.error)))
                         : _comments.isEmpty
-                            ? const Center(child: Text('No comments yet. Be the first!', style: TextStyle(color: AppColors.textSecondary)))
+                            ? Center(child: Text('No comments yet. Be the first!', style: TextStyle(color: AppColors.textSecondaryFor(context))))
                             : ListView.builder(
                                 controller: scrollController,
                                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -201,7 +201,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
                 comment.username ?? 'User',
                 style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
               ),
-              if (comment.isDeleted) const Text(' [deleted]', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+              if (comment.isDeleted) Text(' [deleted]', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 12)),
               const Spacer(),
               if (!comment.isDeleted)
                 TextButton(
@@ -216,11 +216,11 @@ class _CommentsSheetState extends State<CommentsSheet> {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 36),
+            padding: EdgeInsets.only(left: 36),
             child: Text(
               comment.body,
               style: TextStyle(
-                color: comment.isDeleted ? AppColors.textSecondary : AppColors.textPrimary,
+                color: comment.isDeleted ? AppColors.textSecondaryFor(context) : AppColors.textPrimaryFor(context),
                 fontSize: 14,
               ),
             ),
@@ -246,8 +246,8 @@ class _CommentsSheetState extends State<CommentsSheet> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(reply.username ?? 'User', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12)),
-                            Text(reply.isDeleted ? '[deleted]' : reply.body, style: TextStyle(fontSize: 13, color: reply.isDeleted ? AppColors.textSecondary : null)),
+                            Text(reply.username ?? 'User', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12)),
+                            Text(reply.isDeleted ? '[deleted]' : reply.body, style: TextStyle(fontSize: 13, color: reply.isDeleted ? AppColors.textSecondaryFor(context) : null)),
                           ],
                         ),
                       ),

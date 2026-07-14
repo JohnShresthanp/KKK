@@ -24,6 +24,7 @@ function App() {
           <Route path="/login" element={<Auth />} />
           <Route path="/register" element={<Auth />} />
           <Route path="/verify-otp" element={<Auth />} />
+          <Route path="/oauth/callback" element={<Auth />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/movies/:id" element={<MovieDetail />} />

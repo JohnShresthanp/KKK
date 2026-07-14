@@ -63,21 +63,21 @@ class _FollowersFollowingScreenState extends State<FollowersFollowingScreen> {
       appBar: AppBar(
         title: Text(
           widget.showFollowers ? 'Followers' : 'Following',
-          style: const TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: AppColors.textPrimaryFor(context)),
         ),
         backgroundColor: AppColors.background,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
+        iconTheme: IconThemeData(color: AppColors.textPrimaryFor(context)),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : _error != null
               ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(_error!, style: const TextStyle(color: AppColors.textSecondary)),
+                      Text(_error!, style: TextStyle(color: AppColors.textSecondaryFor(context))),
                       const SizedBox(height: 16),
-                      ElevatedButton(onPressed: _loadUsers, child: const Text('Retry')),
+                      ElevatedButton(onPressed: _loadUsers, child: Text('Retry')),
                     ],
                   ),
                 )
@@ -85,7 +85,7 @@ class _FollowersFollowingScreenState extends State<FollowersFollowingScreen> {
                   ? Center(
                       child: Text(
                         widget.showFollowers ? 'No followers yet' : 'Not following anyone yet',
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColors.textSecondaryFor(context)),
                       ),
                     )
                   : ListView.builder(
@@ -104,12 +104,12 @@ class _FollowersFollowingScreenState extends State<FollowersFollowingScreen> {
     final avatarUrl = user['avatarUrl'] as String? ?? user['avatar_url'] as String?;
 
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       leading: GestureDetector(
         onTap: () => context.push('/profile/$username'),
         child: CircleAvatar(
           radius: 22,
-          backgroundColor: AppColors.surface,
+          backgroundColor: AppColors.surfaceFor(context),
           backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty
               ? CachedNetworkImageProvider(getImageUrl(avatarUrl, size: 'w200'))
               : null,
@@ -125,8 +125,8 @@ class _FollowersFollowingScreenState extends State<FollowersFollowingScreen> {
         onTap: () => context.push('/profile/$username'),
         child: Text(
           username,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
+          style: TextStyle(
+            color: AppColors.textPrimaryFor(context),
             fontWeight: FontWeight.w600,
           ),
         ),

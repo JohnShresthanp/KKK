@@ -56,13 +56,13 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        backgroundColor: AppColors.surface,
-        title: const Text('Change Role', style: TextStyle(color: AppColors.textPrimary)),
+        backgroundColor: AppColors.surfaceFor(context),
+        title: Text('Change Role', style: TextStyle(color: AppColors.textPrimaryFor(context))),
         children: roles.map((role) => SimpleDialogOption(
           onPressed: () => Navigator.of(context).pop(role),
           child: Text(
             role[0].toUpperCase() + role.substring(1),
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textPrimaryFor(context)),
           ),
         )).toList(),
       ),
@@ -133,15 +133,15 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
             child: _provider.isLoading
                 ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
                 : _provider.users.isEmpty
-                    ? const Center(
-                        child: Text('No users found', style: TextStyle(color: AppColors.textSecondary)),
+                    ? Center(
+                        child: Text('No users found', style: TextStyle(color: AppColors.textSecondaryFor(context))),
                       )
                     : RefreshIndicator(
                         onRefresh: () => _provider.loadUsers(),
                         child: ListView.separated(
                           padding: const EdgeInsets.all(16),
                           itemCount: _provider.users.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 10),
+                          separatorBuilder: (_, _) => const SizedBox(height: 10),
                           itemBuilder: (context, index) {
                             final user = _provider.users[index];
                             return UserCard(

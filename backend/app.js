@@ -21,43 +21,29 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
 
-// Early CORS handler to echo the incoming Origin in development and handle preflight
-app.use((req, res, next) => {
-    const origin = req.headers.origin;
+const allowedOrigins = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(',').map((s) => s.trim())
+    : [];
 
-    if (process.env.NODE_ENV !== 'production') {
-        // In development, always echo the origin or use wildcard
-        res.setHeader('Access-Control-Allow-Origin', origin || '*');
-        res.setHeader('Vary', 'Origin');
-        res.setHeader('Access-Control-Allow-Credentials', 'true');
-        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
-        res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || process.env.NODE_ENV !== 'production') return callback(null, true);
+        return callback(null, allowedOrigins.includes(origin));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
-        if (req.method === 'OPTIONS') {
-            return res.sendStatus(204);
-        }
-    }
-
-    next();
-});
-const corsOptions = process.env.NODE_ENV === 'production'
-    ? {
-        origin: (origin, callback) => {
-            if (!origin) return callback(null, true);
-            const allowed = (process.env.CLIENT_URL || '').split(',').map((s) => s.trim());
-            return callback(null, allowed.includes(origin));
-        },
-        credentials: true
-    }
-    : { origin: true, credentials: true };
-
-// Use custom CORS handling above; skip the `cors` package handler to avoid
-// conflicting header behavior during development.
-// app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+if (!process.env.SESSION_SECRET && !process.env.JWT_SECRET) {
+    throw new Error('SESSION_SECRET or JWT_SECRET environment variable is required');
+}
+
 app.use(session({
-    secret: process.env.SESSION_SECRET || process.env.JWT_SECRET || 'change-this-session-secret',
+    secret: process.env.SESSION_SECRET || process.env.JWT_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -81,6 +67,10 @@ app.use('/api/media', mediaRoutes);
 
 app.get('/', (req, res) => {
     res.json({ message: 'Auth API is running' });
+});
+
+app.use((req, res) => {
+    res.status(404).json({ success: false, message: `Route ${req.method} ${req.originalUrl} not found` });
 });
 
 app.use(errorHandler);

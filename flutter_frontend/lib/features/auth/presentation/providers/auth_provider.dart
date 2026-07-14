@@ -1,9 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_frontend/core/auth_state.dart';
+import 'package:flutter_frontend/core/network/api_constants.dart';
 import 'package:flutter_frontend/features/auth/domain/entities/user.dart';
 import 'package:flutter_frontend/features/auth/data/repository/auth_repository_impl.dart';
-import 'package:google_sign_in/google_sign_in.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AuthProvider extends ChangeNotifier {
   final AuthRepositoryImpl _authRepository = AuthRepositoryImpl();
@@ -175,32 +176,21 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final GoogleSignIn googleSignIn = GoogleSignIn(
-        scopes: ['email', 'profile'],
-        serverClientId: '104051299719-kjb7t22hkrqbqgsph9bbaml1gim6nrc0.apps.googleusercontent.com',
-      );
-      await googleSignIn.signOut();
-      final account = await googleSignIn.signIn();
-      if (account == null) {
+      final baseUrl = ApiConstants.baseUrl.replaceAll('/api', '');
+      final oauthUrl = Uri.parse('$baseUrl/api/auth/google/mobile?redirect_uri=cine://oauth/callback');
+      final launched = await launchUrl(oauthUrl, mode: LaunchMode.externalApplication);
+      if (!launched) {
+        _error = 'Could not open browser for Google Sign-In';
         _isLoading = false;
         notifyListeners();
         return false;
       }
-      final authentication = await account.authentication;
-      final idToken = authentication.idToken;
-      if (idToken == null) {
-        _error = 'Failed to get Google ID token';
-        _isLoading = false;
-        notifyListeners();
-        return false;
-      }
-      _user = await _authRepository.googleSignIn(idToken);
-      AuthState.setAuthenticated(true);
+
       _isLoading = false;
       notifyListeners();
       return true;
     } catch (e) {
-      _error = _extractErrorMessage(e);
+      _error = 'Google Sign-In failed: ${e.toString()}';
       _isLoading = false;
       notifyListeners();
       return false;

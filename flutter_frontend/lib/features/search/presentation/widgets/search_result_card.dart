@@ -23,16 +23,16 @@ class SearchResultCard extends StatelessWidget {
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
+              borderRadius: BorderRadius.horizontal(left: Radius.circular(12)),
               child: CachedNetworkImage(
                 imageUrl: getImageUrl(movie.posterPath, size: 'w200'),
                 height: 100,
                 width: 70,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => Container(color: AppColors.shimmerBase),
-                errorWidget: (_, __, ___) => Container(
+                placeholder: (_, _) => Container(color: AppColors.shimmerBase),
+                errorWidget: (_, _, _) => Container(
                   color: AppColors.shimmerBase,
-                  child: const Icon(Icons.movie, color: AppColors.textHint),
+                  child: Icon(Icons.movie, color: AppColors.textHintFor(context)),
                 ),
               ),
             ),
@@ -52,26 +52,26 @@ class SearchResultCard extends StatelessWidget {
                     Row(
                       children: [
                         const Icon(Icons.star, size: 14, color: AppColors.ratingStar),
-                        const SizedBox(width: 4),
+                        SizedBox(width: 4),
                         Text(
                           formatRating(movie.voteAverage),
-                          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                          style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         if (movie.releaseDate != null)
                           Text(
                             movie.releaseDate!.substring(0, 4),
-                            style: const TextStyle(color: AppColors.textHint, fontSize: 13),
+                            style: TextStyle(color: AppColors.textHintFor(context), fontSize: 13),
                           ),
                       ],
                     ),
                     if (movie.overview != null && movie.overview!.isNotEmpty) ...[
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4),
                       Text(
                         movie.overview!,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: AppColors.textHint, fontSize: 12),
+                        style: TextStyle(color: AppColors.textHintFor(context), fontSize: 12),
                       ),
                     ],
                   ],

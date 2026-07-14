@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_frontend/core/theme/colors.dart';
 
 class FilterBar extends StatelessWidget {
   final List<String> options;
@@ -20,7 +19,7 @@ class FilterBar extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: options.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final option = options[index];
           final isSelected = option == selected;
@@ -28,15 +27,19 @@ class FilterBar extends StatelessWidget {
             label: Text(option),
             selected: isSelected,
             onSelected: (_) => onSelected(option),
-            selectedColor: AppColors.primary,
-            backgroundColor: AppColors.inputFill,
+            selectedColor: Theme.of(context).colorScheme.primary,
+            backgroundColor: Theme.of(context).inputDecorationTheme.fillColor,
             labelStyle: TextStyle(
-              color: isSelected ? Colors.white : AppColors.textSecondary,
+              color: isSelected
+                  ? Theme.of(context).colorScheme.onPrimary
+                  : Theme.of(context).textTheme.bodyMedium?.color,
               fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
             side: BorderSide(
-              color: isSelected ? AppColors.primary : AppColors.border,
+              color: isSelected
+                  ? Theme.of(context).colorScheme.primary
+                  : Theme.of(context).dividerTheme.color ?? Colors.grey.shade300,
             ),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             padding: const EdgeInsets.symmetric(horizontal: 12),

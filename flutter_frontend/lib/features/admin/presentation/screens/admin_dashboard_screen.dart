@@ -51,9 +51,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           : RefreshIndicator(
               onRefresh: _provider.loadDashboard,
               child: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16),
                 children: [
-                  const Text('Overview', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                  Text('Overview', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
                   const SizedBox(height: 10),
                   DashboardStatCard(
                     title: 'Total Users',
@@ -122,8 +122,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     icon: Icons.new_releases_outlined,
                     color: AppColors.accent,
                   ),
-                  const SizedBox(height: 28),
-                  const Text('Quick Actions', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                  SizedBox(height: 28),
+                  Text('Quick Actions', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
                   const SizedBox(height: 10),
                   ActionTile(
                     icon: Icons.add_circle_outline,

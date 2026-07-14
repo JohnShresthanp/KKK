@@ -23,8 +23,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   List<ActivityModel> _activities = [];
   bool _isLoading = true;
   String? _error;
-  Set<int> _followToggling = {};
-  Set<String> _followedUsers = {};
+  final Set<int> _followToggling = {};
+  final Set<String> _followedUsers = {};
 
   @override
   void initState() {
@@ -103,8 +103,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   Widget _buildUserList() {
     final users = _extractUsers();
     if (users.isEmpty) {
-      return const Center(
-        child: Text('No activity yet. Follow some users to see them here.', style: TextStyle(color: AppColors.textSecondary)),
+      return Center(
+        child: Text('No activity yet. Follow some users to see them here.', style: TextStyle(color: AppColors.textSecondaryFor(context))),
       );
     }
     return ListView.builder(
@@ -137,11 +137,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         ),
         title: GestureDetector(
           onTap: () => context.push('/profile/${user.username}'),
-          child: Text(user.username, style: const TextStyle(fontWeight: FontWeight.w600)),
+          child: Text(user.username, style: TextStyle(fontWeight: FontWeight.w600)),
         ),
         subtitle: Text(
           '${user.lastActivity}${user.movieTitle != null ? ' "${user.movieTitle}"' : ''}',
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -150,7 +150,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           child: OutlinedButton(
             onPressed: isToggling ? null : () => _toggleFollow(user.username),
             style: OutlinedButton.styleFrom(
-              foregroundColor: isFollowing ? AppColors.textSecondary : AppColors.primary,
+              foregroundColor: isFollowing ? AppColors.textSecondaryFor(context) : AppColors.primary,
               side: BorderSide(color: isFollowing ? AppColors.divider : AppColors.primary),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             ),

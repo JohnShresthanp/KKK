@@ -12,9 +12,9 @@ class ModeratorDashboardScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Moderator Dashboard')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         children: [
-          const Text('Your Stats', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+          Text('Your Stats', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
           const SizedBox(height: 10),
           DashboardStatCard(
             title: 'Movies Added',
@@ -36,8 +36,8 @@ class ModeratorDashboardScreen extends StatelessWidget {
             icon: Icons.pending_actions_outlined,
             color: AppColors.warning,
           ),
-          const SizedBox(height: 28),
-          const Text('Quick Actions', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+          SizedBox(height: 28),
+          Text('Quick Actions', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
           const SizedBox(height: 10),
           ActionTile(
             icon: Icons.add_circle_outline,

@@ -13,6 +13,7 @@ class AppTheme {
         primary: AppColors.primary,
         secondary: AppColors.accent,
         surface: AppColors.surface,
+        error: AppColors.error,
       ),
       fontFamily: AppTypography.fontFamily,
       textTheme: TextTheme(
@@ -28,12 +29,12 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.background,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: AppTypography.button,
+          textStyle: AppTypography.button.copyWith(color: AppColors.background),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -69,9 +70,9 @@ class AppTheme {
         centerTitle: true,
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: Color(0xFF14181C),
-        selectedItemColor: Color(0xFF00C030),
-        unselectedItemColor: Colors.white38,
+        backgroundColor: AppColors.surface,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.textSecondary,
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surface,
@@ -82,6 +83,14 @@ class AppTheme {
           borderRadius: BorderRadius.circular(20),
         ),
       ),
+      cardTheme: CardThemeData(
+        color: AppColors.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: AppColors.border),
+        ),
+      ),
     );
   }
 
@@ -89,12 +98,14 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      primaryColor: AppColors.primary,
+      primaryColor: AppColorsLight.primary,
       scaffoldBackgroundColor: AppColorsLight.background,
+      cardColor: AppColorsLight.surface,
       colorScheme: const ColorScheme.light(
-        primary: AppColors.primary,
-        secondary: AppColors.accent,
+        primary: AppColorsLight.primary,
+        secondary: AppColorsLight.primary,
         surface: AppColorsLight.surface,
+        error: AppColorsLight.error,
       ),
       fontFamily: AppTypography.fontFamily,
       textTheme: TextTheme(
@@ -109,13 +120,13 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          backgroundColor: AppColorsLight.primary,
+          foregroundColor: AppColorsLight.surface,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: AppTypography.button,
+          textStyle: AppTypography.button.copyWith(color: AppColorsLight.surface),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -131,11 +142,11 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderSide: const BorderSide(color: AppColorsLight.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error),
+          borderSide: const BorderSide(color: AppColorsLight.error),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         hintStyle: const TextStyle(color: AppColorsLight.textHint),
@@ -152,18 +163,26 @@ class AppTheme {
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: AppColorsLight.surface,
-        selectedItemColor: AppColors.primary,
+        selectedItemColor: AppColorsLight.primary,
         unselectedItemColor: AppColorsLight.textSecondary,
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColorsLight.surface,
-        selectedColor: AppColors.primary.withValues(alpha: 0.2),
+        selectedColor: AppColorsLight.primary.withValues(alpha: 0.15),
         labelStyle: const TextStyle(color: AppColorsLight.textPrimary),
         side: const BorderSide(color: AppColorsLight.border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
       ),
+      cardTheme: CardThemeData(
+        color: AppColorsLight.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: AppColorsLight.border),
+        ),
+      ), dialogTheme: DialogThemeData(backgroundColor: AppColorsLight.surface),
     );
   }
 }

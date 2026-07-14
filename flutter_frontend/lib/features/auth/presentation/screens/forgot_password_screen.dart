@@ -54,7 +54,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(
-                      color: AppColors.success.withOpacity(0.1),
+                      color: AppColors.success.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -63,28 +63,28 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       color: AppColors.success,
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   Text(
                     'Check your email',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: AppColors.textPrimary,
+                          color: AppColors.textPrimaryFor(context),
                           fontWeight: FontWeight.bold,
                         ),
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     "If an account exists for ${_emailController.text}, we've sent a password reset link.",
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryFor(context),
                         ),
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 32),
+                  SizedBox(height: 32),
                   Text(
                     "Didn't receive the email? Check your spam folder or try again in a few minutes.",
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textHint,
+                          color: AppColors.textHintFor(context),
                         ),
                     textAlign: TextAlign.center,
                   ),
@@ -95,7 +95,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       _emailController.clear();
                     }),
                     text: 'Try a different email',
-                    backgroundColor: AppColors.surface,
+                    backgroundColor: AppColors.surfaceFor(context),
                   ),
                   const SizedBox(height: 16),
                   TextButton(
@@ -133,19 +133,19 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     size: 80,
                     color: AppColors.primary,
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   Text(
                     'Forgot password?',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: AppColors.textPrimary,
+                          color: AppColors.textPrimaryFor(context),
                           fontWeight: FontWeight.bold,
                         ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     "Enter your email address and we'll send you a link to reset your password.",
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryFor(context),
                         ),
                     textAlign: TextAlign.center,
                   ),

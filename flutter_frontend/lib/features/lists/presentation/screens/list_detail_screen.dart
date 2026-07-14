@@ -158,10 +158,10 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
               : RefreshIndicator(
                   onRefresh: _loadList,
                   child: _list!.movies == null || _list!.movies!.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
                             'No movies in this list yet.',
-                            style: TextStyle(color: AppColors.textSecondary),
+                            style: TextStyle(color: AppColors.textSecondaryFor(context)),
                           ),
                         )
                       : ListView.builder(
@@ -186,11 +186,11 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
                                 return await showDialog<bool>(
                                   context: context,
                                   builder: (ctx) => AlertDialog(
-                                    backgroundColor: const Color(0xFF1D2228),
-                                    title: const Text('Remove Movie', style: TextStyle(color: Colors.white)),
+                                    backgroundColor: Theme.of(context).dialogBackgroundColor,
+                                    title: Text('Remove Movie', style: TextStyle(color: Theme.of(context).textTheme.titleLarge?.color)),
                                     content: Text('Remove "${item.title}" from this list?'),
                                     actions: [
-                                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel', style: TextStyle(color: Colors.grey))),
+                                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Cancel', style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color))),
                                       TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Remove', style: TextStyle(color: AppColors.error))),
                                     ],
                                   ),
@@ -215,13 +215,13 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
                                 }
                               },
                               child: Container(
-                                margin: const EdgeInsets.only(bottom: 12),
+                                margin: EdgeInsets.only(bottom: 12),
                                 decoration: BoxDecoration(
-                                  color: AppColors.cardBackground,
+                                  color: AppColors.surfaceFor(context),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: ListTile(
-                                  contentPadding: const EdgeInsets.all(8),
+                                  contentPadding: EdgeInsets.all(8),
                                   leading: ClipRRect(
                                     borderRadius: BorderRadius.circular(8),
                                     child: item.posterPath != null
@@ -230,23 +230,23 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
                                             width: 60,
                                             height: 80,
                                             fit: BoxFit.cover,
-                                            placeholder: (_, __) => Container(
-                                              color: AppColors.shimmerBase,
+                                            placeholder: (_, _) => Container(
+                                              color: AppColors.surfaceFor(context),
                                               width: 60,
                                               height: 80,
                                             ),
-                                            errorWidget: (_, __, ___) => Container(
-                                              color: AppColors.shimmerBase,
+                                            errorWidget: (_, _, _) => Container(
+                                              color: AppColors.surfaceFor(context),
                                               width: 60,
                                               height: 80,
-                                              child: const Icon(Icons.movie, color: AppColors.textHint),
+                                              child: Icon(Icons.movie, color: AppColors.textHintFor(context)),
                                             ),
                                           )
                                         : Container(
-                                            color: AppColors.shimmerBase,
+                                            color: AppColors.surfaceFor(context),
                                             width: 60,
                                             height: 80,
-                                            child: const Icon(Icons.movie, color: AppColors.textHint),
+                                            child: Icon(Icons.movie, color: AppColors.textHintFor(context)),
                                           ),
                                   ),
                                   title: Text(

@@ -11,13 +11,13 @@ class AdminScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _buildStatCard('Total Users', '1,234', Icons.people, AppColors.primary),
+          _buildStatCard(context, 'Total Users', '1,234', Icons.people, AppColors.primary),
           const SizedBox(height: 12),
-          _buildStatCard('Total Movies', '567', Icons.movie, AppColors.accent),
+          _buildStatCard(context, 'Total Movies', '567', Icons.movie, AppColors.accent),
           const SizedBox(height: 12),
-          _buildStatCard('Total Reviews', '8,901', Icons.rate_review, AppColors.success),
+          _buildStatCard(context, 'Total Reviews', '8,901', Icons.rate_review, AppColors.success),
           const SizedBox(height: 12),
-          _buildStatCard('Reports', '23', Icons.flag, AppColors.warning),
+          _buildStatCard(context, 'Reports', '23', Icons.flag, AppColors.warning),
           const SizedBox(height: 24),
           Text('Management', style: Theme.of(context).textTheme.displaySmall),
           const SizedBox(height: 12),
@@ -52,7 +52,7 @@ class AdminScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(BuildContext context, String title, String value, IconData icon, Color color) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -64,7 +64,7 @@ class AdminScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: color, size: 28),
@@ -73,8 +73,8 @@ class AdminScreen extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-              Text(title, style: const TextStyle(color: AppColors.textSecondary)),
+              Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              Text(title, style: TextStyle(color: AppColors.textSecondaryFor(context))),
             ],
           ),
         ],

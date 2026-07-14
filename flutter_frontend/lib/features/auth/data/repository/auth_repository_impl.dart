@@ -76,6 +76,13 @@ class AuthRepositoryImpl implements AuthRepository {
     return authResponse.user;
   }
 
+  Future<void> saveTokens(String token, String? refreshToken) async {
+    await _secureStorage.saveToken(token);
+    if (refreshToken != null) {
+      await _secureStorage.saveRefreshToken(refreshToken);
+    }
+  }
+
   @override
   Future<AuthUser?> getCurrentUser() async {
     final userData = await _secureStorage.getUserData();

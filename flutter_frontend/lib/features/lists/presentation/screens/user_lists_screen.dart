@@ -52,30 +52,30 @@ class _UserListsScreenState extends State<UserListsScreen> {
               : RefreshIndicator(
                   onRefresh: _loadLists,
                   child: _lists.isEmpty
-                      ? const Center(
-                          child: Text('No public lists yet.', style: TextStyle(color: AppColors.textSecondary)),
+                      ? Center(
+                          child: Text('No public lists yet.', style: TextStyle(color: AppColors.textSecondaryFor(context))),
                         )
                       : ListView.builder(
-                          padding: const EdgeInsets.all(16),
+                          padding: EdgeInsets.all(16),
                           itemCount: _lists.length,
                           itemBuilder: (context, index) {
                             final list = _lists[index];
                             return Container(
-                              margin: const EdgeInsets.only(bottom: 12),
+                              margin: EdgeInsets.only(bottom: 12),
                               decoration: BoxDecoration(
-                                color: AppColors.cardBackground,
+                                color: AppColors.surfaceFor(context),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: ListTile(
-                                contentPadding: const EdgeInsets.all(16),
+                                contentPadding: EdgeInsets.all(16),
                                 leading: Icon(
                                   list.isPublic ? Icons.public : Icons.lock_outline,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textSecondaryFor(context),
                                 ),
-                                title: Text(list.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                title: Text(list.name, style: TextStyle(fontWeight: FontWeight.w600)),
                                 subtitle: Text(
                                   '${list.movieCount} movies',
-                                  style: const TextStyle(color: AppColors.textSecondary),
+                                  style: TextStyle(color: AppColors.textSecondaryFor(context)),
                                 ),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () => context.push('/lists/${list.id}'),

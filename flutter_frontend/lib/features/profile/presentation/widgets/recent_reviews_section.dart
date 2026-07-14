@@ -20,7 +20,7 @@ class RecentReviewsSection extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: ProfileTheme.background,
+      backgroundColor: ProfileTheme.background(context),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -36,7 +36,7 @@ class RecentReviewsSection extends StatelessWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: ProfileTheme.greyText,
+                color: ProfileTheme.greyText(context),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -50,15 +50,15 @@ class RecentReviewsSection extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: ProfileTheme.primaryText,
+                      color: ProfileTheme.primaryText(context),
                       letterSpacing: 1.5,
                     ),
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close,
-                      color: ProfileTheme.greyText,
+                      color: ProfileTheme.greyText(context),
                     ),
                   ),
                 ],
@@ -71,7 +71,7 @@ class RecentReviewsSection extends StatelessWidget {
                         'No reviews yet',
                         style: GoogleFonts.inter(
                           fontSize: 14,
-                          color: ProfileTheme.greyText,
+                          color: ProfileTheme.greyText(context),
                         ),
                       ),
                     )
@@ -101,15 +101,15 @@ class RecentReviewsSection extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'RECENT REVIEWS',
-                style: ProfileTheme.sectionTitle,
+                style: ProfileTheme.sectionTitle(context),
               ),
               GestureDetector(
                 onTap: () => _showAllReviews(context),
                 child: Text(
                   'ALL',
-                  style: ProfileTheme.greenText,
+                  style: ProfileTheme.goldText,
                 ),
               ),
             ],
@@ -117,14 +117,14 @@ class RecentReviewsSection extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         if (reviews.isEmpty)
-          _buildEmptyState()
+          _buildEmptyState(context)
         else
           ...reviews.map((review) => ReviewCard(movie: review)),
       ],
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -132,7 +132,7 @@ class RecentReviewsSection extends StatelessWidget {
           children: [
             Icon(
               Icons.rate_review_outlined,
-              color: ProfileTheme.greyText,
+              color: ProfileTheme.greyText(context),
               size: 48,
             ),
             const SizedBox(height: 12),
@@ -140,7 +140,7 @@ class RecentReviewsSection extends StatelessWidget {
               'No reviews yet',
               style: GoogleFonts.inter(
                 fontSize: 14,
-                color: ProfileTheme.greyText,
+                color: ProfileTheme.greyText(context),
               ),
             ),
           ],

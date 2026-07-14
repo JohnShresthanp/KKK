@@ -59,32 +59,35 @@ class _ListsScreenState extends State<ListsScreen> {
                     : RefreshIndicator(
                         onRefresh: _loadLists,
                         child: _lists.isEmpty
-                            ? const Center(
-                                child: Text('No lists yet. Create your first list!', style: TextStyle(color: AppColors.textSecondary)),
+                            ? Center(
+                                child: Text('No lists yet. Create your first list!', style: TextStyle(color: AppColors.textSecondaryFor(context))),
                               )
                             : ListView.builder(
-                                padding: const EdgeInsets.fromLTRB(16, 8, 16, 80),
+                                padding: EdgeInsets.fromLTRB(16, 8, 16, 80),
                                 itemCount: _lists.length,
                                 itemBuilder: (context, index) {
                                   final list = _lists[index];
                                   return Container(
-                                    margin: const EdgeInsets.only(bottom: 12),
+                                    margin: EdgeInsets.only(bottom: 12),
                                     decoration: BoxDecoration(
-                                      color: AppColors.cardBackground,
+                                      color: AppColors.surfaceFor(context),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: ListTile(
                                       contentPadding: const EdgeInsets.all(16),
                                       leading: Icon(
                                         list.isPublic ? Icons.public : Icons.lock_outline,
-                                        color: AppColors.textSecondary,
+                                        color: AppColors.textSecondaryFor(context),
                                       ),
-                                      title: Text(list.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                      title: Text(list.name, style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.textPrimaryFor(context),
+                                      )),
                                       subtitle: Text(
                                         '${list.movieCount} movies${list.isPublic ? '' : ' · Private'}',
-                                        style: const TextStyle(color: AppColors.textSecondary),
+                                        style: TextStyle(color: AppColors.textSecondaryFor(context)),
                                       ),
-                                      trailing: const Icon(Icons.chevron_right),
+                                      trailing: Icon(Icons.chevron_right, color: AppColors.textSecondaryFor(context)),
                                       onTap: () => context.push('/lists/${list.id}'),
                                     ),
                                   );
@@ -127,7 +130,7 @@ class _ListsScreenState extends State<ListsScreen> {
                   Switch(
                     value: isPrivate,
                     onChanged: (v) => setDialogState(() => isPrivate = v),
-                    activeColor: AppColors.primary,
+                    activeThumbColor: AppColors.primary,
                   ),
                 ],
               ),

@@ -9,7 +9,7 @@ class ActionTile extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? trailing;
 
-  const ActionTile({
+  ActionTile({
     super.key,
     required this.icon,
     required this.title,
@@ -25,12 +25,12 @@ class ActionTile extends StatelessWidget {
       leading: Icon(icon, color: iconColor ?? AppColors.primary),
       title: Text(
         title,
-        style: const TextStyle(color: AppColors.textPrimary),
+        style: TextStyle(color: AppColors.textPrimaryFor(context)),
       ),
       subtitle: subtitle != null
-          ? Text(subtitle!, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12))
+          ? Text(subtitle!, style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 12))
           : null,
-      trailing: trailing ?? const Icon(Icons.chevron_right, color: AppColors.textHint),
+      trailing: trailing ?? Icon(Icons.chevron_right, color: AppColors.textHintFor(context)),
       onTap: onTap,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       tileColor: AppColors.cardBackground,

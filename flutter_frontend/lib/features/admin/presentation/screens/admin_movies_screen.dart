@@ -101,15 +101,15 @@ class _AdminMoviesScreenState extends State<AdminMoviesScreen> {
             child: _provider.isLoading
                 ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
                 : _provider.movies.isEmpty
-                    ? const Center(
-                        child: Text('No movies found', style: TextStyle(color: AppColors.textSecondary)),
+                    ? Center(
+                        child: Text('No movies found', style: TextStyle(color: AppColors.textSecondaryFor(context))),
                       )
                     : RefreshIndicator(
                         onRefresh: () => _provider.loadMovies(),
                         child: ListView.separated(
                           padding: const EdgeInsets.all(16),
                           itemCount: _provider.movies.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 10),
+                          separatorBuilder: (_, _) => const SizedBox(height: 10),
                           itemBuilder: (context, index) => _buildMovieCard(_provider.movies[index]),
                         ),
                       ),
@@ -121,7 +121,7 @@ class _AdminMoviesScreenState extends State<AdminMoviesScreen> {
 
   Widget _buildMovieCard(MovieModel movie) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
         borderRadius: BorderRadius.circular(12),
@@ -137,15 +137,15 @@ class _AdminMoviesScreenState extends State<AdminMoviesScreen> {
                   ? CachedNetworkImage(
                       imageUrl: movie.posterUrl!,
                       fit: BoxFit.cover,
-                      placeholder: (_, __) => Container(color: AppColors.surface),
-                      errorWidget: (_, __, ___) => Container(
-                        color: AppColors.surface,
-                        child: const Icon(Icons.movie, color: AppColors.textHint, size: 20),
+                      placeholder: (_, _) => Container(color: AppColors.surfaceFor(context)),
+                      errorWidget: (_, _, _) => Container(
+                        color: AppColors.surfaceFor(context),
+                        child: Icon(Icons.movie, color: AppColors.textHintFor(context), size: 20),
                       ),
                     )
                   : Container(
-                      color: AppColors.surface,
-                      child: const Icon(Icons.movie, color: AppColors.textHint, size: 20),
+                      color: AppColors.surfaceFor(context),
+                      child: Icon(Icons.movie, color: AppColors.textHintFor(context), size: 20),
                     ),
             ),
           ),
@@ -156,25 +156,25 @@ class _AdminMoviesScreenState extends State<AdminMoviesScreen> {
               children: [
                 Text(
                   movie.title,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: AppColors.textPrimaryFor(context),
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 if (movie.releaseDate != null)
                   Text(
                     movie.releaseDate!,
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                    style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 12),
                   ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 if (movie.genres.isNotEmpty)
                   Text(
                     movie.genres.take(3).join(', '),
-                    style: const TextStyle(color: AppColors.textHint, fontSize: 11),
+                    style: TextStyle(color: AppColors.textHintFor(context), fontSize: 11),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -182,8 +182,8 @@ class _AdminMoviesScreenState extends State<AdminMoviesScreen> {
             ),
           ),
           PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: AppColors.textSecondary, size: 20),
-            color: AppColors.surface,
+            icon: Icon(Icons.more_vert, color: AppColors.textSecondaryFor(context), size: 20),
+            color: AppColors.surfaceFor(context),
             onSelected: (value) {
               if (value == 'edit') {
                 context.push('/admin/edit_movie/${movie.id}');
@@ -192,7 +192,7 @@ class _AdminMoviesScreenState extends State<AdminMoviesScreen> {
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(value: 'edit', child: Text('Edit', style: TextStyle(color: AppColors.textPrimary))),
+              PopupMenuItem(value: 'edit', child: Text('Edit', style: TextStyle(color: AppColors.textPrimaryFor(context)))),
               const PopupMenuItem(value: 'delete', child: Text('Delete', style: TextStyle(color: AppColors.error))),
             ],
           ),

@@ -127,17 +127,17 @@ class _MovieFormState extends State<MovieForm> {
               controller: _originalTitleController,
               hintText: 'Original Title',
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             AppTextField(
               controller: _posterUrlController,
               hintText: 'Poster URL',
-              prefixIcon: const Icon(Icons.image_outlined, color: AppColors.textHint, size: 20),
+              prefixIcon: Icon(Icons.image_outlined, color: AppColors.textHintFor(context), size: 20),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             AppTextField(
               controller: _backdropUrlController,
               hintText: 'Backdrop URL',
-              prefixIcon: const Icon(Icons.landscape_outlined, color: AppColors.textHint, size: 20),
+              prefixIcon: Icon(Icons.landscape_outlined, color: AppColors.textHintFor(context), size: 20),
             ),
             const SizedBox(height: 14),
             AppTextField(
@@ -145,12 +145,12 @@ class _MovieFormState extends State<MovieForm> {
               hintText: 'Description',
               maxLines: 4,
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             AppTextField(
               controller: _releaseDateController,
               hintText: 'Release Date (YYYY-MM-DD)',
               keyboardType: TextInputType.datetime,
-              prefixIcon: const Icon(Icons.calendar_today, color: AppColors.textHint, size: 20),
+              prefixIcon: Icon(Icons.calendar_today, color: AppColors.textHintFor(context), size: 20),
             ),
             const SizedBox(height: 14),
             Row(
@@ -171,26 +171,26 @@ class _MovieFormState extends State<MovieForm> {
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             AppTextField(
               controller: _directorController,
               hintText: 'Director',
-              prefixIcon: const Icon(Icons.person_outline, color: AppColors.textHint, size: 20),
+              prefixIcon: Icon(Icons.person_outline, color: AppColors.textHintFor(context), size: 20),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             AppTextField(
               controller: _castController,
               hintText: 'Cast (comma separated)',
-              prefixIcon: const Icon(Icons.group_outlined, color: AppColors.textHint, size: 20),
+              prefixIcon: Icon(Icons.group_outlined, color: AppColors.textHintFor(context), size: 20),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             AppTextField(
               controller: _trailerUrlController,
               hintText: 'Trailer URL',
-              prefixIcon: const Icon(Icons.play_circle_outline, color: AppColors.textHint, size: 20),
+              prefixIcon: Icon(Icons.play_circle_outline, color: AppColors.textHintFor(context), size: 20),
             ),
-            const SizedBox(height: 18),
-            const Text('Status', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+            SizedBox(height: 18),
+            Text('Status', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -203,14 +203,14 @@ class _MovieFormState extends State<MovieForm> {
                 value: _status,
                 isExpanded: true,
                 dropdownColor: AppColors.surface,
-                underline: const SizedBox(),
-                style: const TextStyle(color: AppColors.textPrimary),
+                underline: SizedBox(),
+                style: TextStyle(color: AppColors.textPrimaryFor(context)),
                 items: _statuses.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
                 onChanged: (v) => setState(() => _status = v ?? _status),
               ),
             ),
-            const SizedBox(height: 18),
-            const Text('Genres', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+            SizedBox(height: 18),
+            Text('Genres', style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 13)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -228,7 +228,7 @@ class _MovieFormState extends State<MovieForm> {
                     });
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: isSelected
                           ? AppColors.primary.withValues(alpha: 0.15)
@@ -241,7 +241,7 @@ class _MovieFormState extends State<MovieForm> {
                     child: Text(
                       genre,
                       style: TextStyle(
-                        color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                        color: isSelected ? AppColors.primary : AppColors.textSecondaryFor(context),
                         fontSize: 13,
                         fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                       ),

@@ -14,8 +14,8 @@ class AdminProvider extends ChangeNotifier {
 
   bool _isLoading = false;
   String? _error;
-  int _usersPage = 1;
-  int _moviesPage = 1;
+  final int _usersPage = 1;
+  final int _moviesPage = 1;
 
   AdminDashboardStats get stats => _stats;
   List<AdminUserModel> get users => _users;

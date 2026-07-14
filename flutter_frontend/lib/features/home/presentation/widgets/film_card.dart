@@ -25,17 +25,17 @@ class FilmCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
               child: CachedNetworkImage(
                 imageUrl: getImageUrl(movie.posterPath, size: 'w300'),
                 height: 180,
                 width: 140,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => Container(color: AppColors.shimmerBase),
-                errorWidget: (_, __, ___) => Container(
+                placeholder: (_, _) => Container(color: AppColors.shimmerBase),
+                errorWidget: (_, _, _) => Container(
                   color: AppColors.shimmerBase,
                   height: 180,
-                  child: const Icon(Icons.movie, color: AppColors.textHint),
+                  child: Icon(Icons.movie, color: AppColors.textHintFor(context)),
                 ),
               ),
             ),
@@ -54,15 +54,15 @@ class FilmCard extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(Icons.star, size: 14, color: AppColors.ratingStar),
-                      const SizedBox(width: 4),
+                      SizedBox(width: 4),
                       Text(
                         formatRating(movie.voteAverage),
-                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 12, color: AppColors.textSecondaryFor(context)),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       Text(
                         movie.releaseDate?.substring(0, 4) ?? '',
-                        style: const TextStyle(fontSize: 12, color: AppColors.textHint),
+                        style: TextStyle(fontSize: 12, color: AppColors.textHintFor(context)),
                       ),
                     ],
                   ),

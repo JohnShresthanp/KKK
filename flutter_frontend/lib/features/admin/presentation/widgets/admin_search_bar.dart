@@ -7,7 +7,7 @@ class AdminSearchBar extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final VoidCallback? onFilterPressed;
 
-  const AdminSearchBar({
+  AdminSearchBar({
     super.key,
     this.controller,
     this.hintText,
@@ -23,11 +23,11 @@ class AdminSearchBar extends StatelessWidget {
           child: TextField(
             controller: controller,
             onChanged: onChanged,
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textPrimaryFor(context)),
             decoration: InputDecoration(
               hintText: hintText ?? 'Search...',
-              hintStyle: const TextStyle(color: AppColors.textHint),
-              prefixIcon: const Icon(Icons.search, color: AppColors.textHint, size: 20),
+              hintStyle: TextStyle(color: AppColors.textHintFor(context)),
+              prefixIcon: Icon(Icons.search, color: AppColors.textHintFor(context), size: 20),
               filled: true,
               fillColor: AppColors.inputFill,
               border: OutlineInputBorder(
@@ -43,10 +43,10 @@ class AdminSearchBar extends StatelessWidget {
           ),
         ),
         if (onFilterPressed != null) ...[
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           IconButton(
             onPressed: onFilterPressed,
-            icon: const Icon(Icons.filter_list, color: AppColors.textSecondary),
+            icon: Icon(Icons.filter_list, color: AppColors.textSecondaryFor(context)),
             style: IconButton.styleFrom(
               backgroundColor: AppColors.inputFill,
               shape: RoundedRectangleBorder(

@@ -73,15 +73,15 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
       body: _provider.isLoading
           ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
           : _provider.flaggedReviews.isEmpty
-              ? const Center(
-                  child: Text('No flagged reviews', style: TextStyle(color: AppColors.textSecondary)),
+              ? Center(
+                  child: Text('No flagged reviews', style: TextStyle(color: AppColors.textSecondaryFor(context))),
                 )
               : RefreshIndicator(
                   onRefresh: _provider.loadFlaggedReviews,
                   child: ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: _provider.flaggedReviews.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) => _buildReviewCard(_provider.flaggedReviews[index]),
                   ),
                 ),
@@ -127,61 +127,61 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             review.reviewContent,
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
+            style: TextStyle(color: AppColors.textPrimaryFor(context), fontSize: 14),
             maxLines: 4,
             overflow: TextOverflow.ellipsis,
           ),
           if (review.flagNote != null && review.flagNote!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: AppColors.inputFill,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline, size: 14, color: AppColors.textHint),
-                  const SizedBox(width: 6),
+                  Icon(Icons.info_outline, size: 14, color: AppColors.textHintFor(context)),
+                  SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       review.flagNote!,
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                      style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 12),
                     ),
                   ),
                 ],
               ),
             ),
           ],
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Row(
             children: [
               CircleAvatar(
                 radius: 12,
-                backgroundColor: AppColors.surface,
+                backgroundColor: AppColors.surfaceFor(context),
                 backgroundImage: review.reviewerAvatar != null && review.reviewerAvatar!.isNotEmpty
                     ? CachedNetworkImageProvider(review.reviewerAvatar!)
                     : null,
                 child: review.reviewerAvatar == null || review.reviewerAvatar!.isEmpty
-                    ? const Icon(Icons.person, size: 12, color: AppColors.textSecondary)
+                    ? Icon(Icons.person, size: 12, color: AppColors.textSecondaryFor(context))
                     : null,
               ),
-              const SizedBox(width: 6),
+              SizedBox(width: 6),
               GestureDetector(
                 onTap: () => context.push('/profile/${review.reviewerName}'),
                 child: Text(
                   review.reviewerName,
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                  style: TextStyle(color: AppColors.textSecondaryFor(context), fontSize: 12),
                 ),
               ),
-              const Spacer(),
+              Spacer(),
               if (review.flaggedByName != null)
                 Text(
                   'Flagged by ${review.flaggedByName}',
-                  style: const TextStyle(color: AppColors.textHint, fontSize: 11),
+                  style: TextStyle(color: AppColors.textHintFor(context), fontSize: 11),
                 ),
             ],
           ),
@@ -195,12 +195,12 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
                   backgroundColor: AppColors.success,
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => _dismissFlag(review.reviewId),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.textSecondary,
+                    foregroundColor: AppColors.textSecondaryFor(context),
                     side: const BorderSide(color: AppColors.border),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

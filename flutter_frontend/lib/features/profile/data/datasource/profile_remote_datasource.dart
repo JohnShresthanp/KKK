@@ -21,6 +21,10 @@ class ProfileRemoteDataSource {
         return (response.data['data'] ?? response.data) as Map<String, dynamic>;
       }
     }
+    final token = await _secureStorage.getToken();
+    if (token == null) {
+      throw Exception('Not authenticated');
+    }
     final response = await _dioClient.get(ApiConstants.profileMe);
     return (response.data['user'] ?? response.data['data'] ?? response.data) as Map<String, dynamic>;
   }

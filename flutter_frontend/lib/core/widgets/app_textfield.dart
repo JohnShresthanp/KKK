@@ -39,7 +39,7 @@ class AppTextField extends StatelessWidget {
       onChanged: onChanged,
       maxLines: maxLines,
       minLines: minLines,
-      style: const TextStyle(color: AppColors.textPrimary),
+      style: TextStyle(color: AppColors.textPrimaryFor(context)),
       decoration: InputDecoration(
         hintText: hintText,
         labelText: labelText,

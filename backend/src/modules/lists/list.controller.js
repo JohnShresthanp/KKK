@@ -9,14 +9,7 @@ import {
     removeMovieFromList,
     updateList
 } from './list.service.js';
-
-const asyncController = (handler) => async (req, res, next) => {
-    try {
-        await handler(req, res, next);
-    } catch (error) {
-        next(error);
-    }
-};
+import { asyncController } from '../../utils/asyncController.js';
 
 export const index = asyncController(async (req, res) => {
     const lists = await getMyLists(req.user.id);

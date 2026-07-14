@@ -25,16 +25,16 @@ class MiniCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
               child: CachedNetworkImage(
                 imageUrl: getImageUrl(movie.posterPath, size: 'w200'),
                 height: 150,
                 width: 100,
                 fit: BoxFit.cover,
-                placeholder: (_, __) => Container(color: AppColors.shimmerBase),
-                errorWidget: (_, __, ___) => Container(
+                placeholder: (_, _) => Container(color: AppColors.shimmerBase),
+                errorWidget: (_, _, _) => Container(
                   color: AppColors.shimmerBase,
-                  child: const Icon(Icons.movie, color: AppColors.textHint),
+                  child: Icon(Icons.movie, color: AppColors.textHintFor(context)),
                 ),
               ),
             ),
@@ -53,10 +53,10 @@ class MiniCard extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(Icons.star, size: 10, color: AppColors.ratingStar),
-                      const SizedBox(width: 2),
+                      SizedBox(width: 2),
                       Text(
                         formatRating(movie.voteAverage),
-                        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 10, color: AppColors.textSecondaryFor(context)),
                       ),
                     ],
                   ),

@@ -77,7 +77,7 @@ class ReviewRemoteDataSource {
       '${ApiConstants.reviewComments}$reviewId/comments',
       data: {
         'body': body,
-        if (parentCommentId != null) 'parentCommentId': parentCommentId,
+        'parentCommentId': ?parentCommentId,
       },
     );
     final data = response.data['data'];

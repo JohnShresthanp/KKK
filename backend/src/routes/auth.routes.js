@@ -63,6 +63,14 @@ router.get('/verify-email', authRateLimiter, verifyEmail);
 
 // ========== OAUTH ROUTES ==========
 router.post('/google/mobile', authRateLimiter, googleMobileLogin);
+
+// Mobile OAuth — accepts ?redirect_uri=cine:// so the callback can redirect back to Flutter
+router.get('/google/mobile', authRateLimiter, requireOAuthConfig('google'), (req, res, next) => {
+    const redirectUri = req.query.redirect_uri || 'cine://';
+    const state = JSON.stringify({ redirect_uri: redirectUri });
+    passport.authenticate('google', { scope: ['profile', 'email'], state })(req, res, next);
+});
+
 router.get('/google', authRateLimiter, requireOAuthConfig('google'), passport.authenticate('google', { scope: ['profile', 'email'] }));
 router.get(
     '/google/callback',
@@ -74,6 +82,7 @@ router.get(
 router.get('/oauth-urls', (req, res) => {
     res.json({
         google: `${process.env.API_URL || 'http://localhost:3000'}/api/auth/google`,
+        googleMobile: `${process.env.API_URL || 'http://localhost:3000'}/api/auth/google/mobile?redirect_uri=cine://`,
         github: `${process.env.API_URL || 'http://localhost:3000'}/api/auth/github`
     });
 });

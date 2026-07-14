@@ -108,19 +108,19 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   size: 80,
                   color: AppColors.primary,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 Text(
                   'Check your email',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        color: AppColors.textPrimary,
+                        color: AppColors.textPrimaryFor(context),
                         fontWeight: FontWeight.bold,
                       ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   'We sent a 6-digit code to',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryFor(context),
                       ),
                 ),
                 const SizedBox(height: 4),
@@ -145,10 +145,10 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         textAlign: TextAlign.center,
                         keyboardType: TextInputType.number,
                         maxLength: 1,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textPrimary,
+                          color: AppColors.textPrimaryFor(context),
                         ),
                         decoration: InputDecoration(
                           counterText: '',
@@ -193,7 +193,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       : _verifyOtp,
                   text: _provider.isLoading ? 'Verifying...' : 'Verify',
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 TextButton(
                   onPressed: (_resendCooldown > 0 || _provider.isLoading)
                       ? null
@@ -204,7 +204,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         : 'Resend code',
                     style: TextStyle(
                       color: _resendCooldown > 0
-                          ? AppColors.textSecondary
+                          ? AppColors.textSecondaryFor(context)
                           : AppColors.primary,
                     ),
                   ),
