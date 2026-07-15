@@ -217,8 +217,10 @@ export const getFlaggedReviews = () => prisma.review.findMany({
 export const approveReview = async (reviewId) => {
     const review = await prisma.review.findUnique({ where: { id: reviewId } });
     if (!review) throw new ApiError(404, 'Review not found');
-    await prisma.review.delete({ where: { id: reviewId } });
-    return { message: 'Review deleted' };
+    return prisma.review.update({
+        where: { id: reviewId },
+        data: { isFlagged: false }
+    });
 };
 
 export const dismissFlag = async (reviewId) => {
@@ -440,6 +442,17 @@ export const importMoviesFromCsv = async ({ rows, userId }) => {
                 continue;
             }
 
+            const castNames = parseCsvArray(row.cast);
+            const directorNames = parseCsvArray(row.directors || row.director);
+            const allNames = [...new Set([...castNames, ...directorNames])];
+
+            const personMap = new Map();
+            for (const name of allNames) {
+                let person = await prisma.person.findFirst({ where: { name } });
+                if (!person) person = await prisma.person.create({ data: { name } });
+                personMap.set(name, person.id);
+            }
+
             const movie = await prisma.movie.create({
                 data: {
                     source: 'NEPALI',
@@ -459,22 +472,25 @@ export const importMoviesFromCsv = async ({ rows, userId }) => {
                 }
             });
 
-            const castNames = parseCsvArray(row.cast);
+            const castEntries = [];
             for (const name of castNames) {
-                let person = await prisma.person.findFirst({ where: { name } });
-                if (!person) person = await prisma.person.create({ data: { name } });
-                await prisma.movieCast.create({
-                    data: { movieId: movie.id, personId: person.id, role: 'ACTOR' }
-                }).catch(() => {});
+                const personId = personMap.get(name);
+                if (personId) {
+                    castEntries.push({ movieId: movie.id, personId, role: 'ACTOR' });
+                }
+            }
+            for (const name of directorNames) {
+                const personId = personMap.get(name);
+                if (personId) {
+                    castEntries.push({ movieId: movie.id, personId, role: 'DIRECTOR' });
+                }
             }
 
-            const directorNames = parseCsvArray(row.directors || row.director);
-            for (const name of directorNames) {
-                let person = await prisma.person.findFirst({ where: { name } });
-                if (!person) person = await prisma.person.create({ data: { name } });
-                await prisma.movieCast.create({
-                    data: { movieId: movie.id, personId: person.id, role: 'DIRECTOR' }
-                }).catch(() => {});
+            if (castEntries.length > 0) {
+                await prisma.movieCast.createMany({
+                    data: castEntries,
+                    skipDuplicates: true
+                });
             }
 
             imported++;

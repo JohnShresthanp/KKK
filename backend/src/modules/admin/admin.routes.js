@@ -2,6 +2,8 @@ import express from 'express';
 import multer from 'multer';
 import { requireAuth } from '../../middlewares/auth.middleware.js';
 import { requireRole } from '../../middlewares/role.middleware.js';
+import { validate } from '../../middlewares/validate.js';
+import { updateRoleSchema, banUserSchema } from '../../validators/admin.validator.js';
 import {
     addCast,
     allMovies,
@@ -36,8 +38,8 @@ const router = express.Router();
 const csvUpload = multer({ storage: multer.memoryStorage() });
 
 router.get('/users', requireAuth, requireRole('super_admin'), users);
-router.put('/users/:id/role', requireAuth, requireRole('super_admin'), updateRole);
-router.delete('/users/:id', requireAuth, requireRole('super_admin'), ban);
+router.put('/users/:id/role', requireAuth, requireRole('super_admin'), validate(updateRoleSchema), updateRole);
+router.delete('/users/:id', requireAuth, requireRole('super_admin'), validate(banUserSchema), ban);
 router.put('/users/:id/unban', requireAuth, requireRole('super_admin'), unban);
 router.post('/users/:id/warn', requireAuth, requireRole('super_admin'), warn);
 router.post('/users/:id/flag', requireAuth, requireRole('moderator', 'super_admin'), flagUserController);

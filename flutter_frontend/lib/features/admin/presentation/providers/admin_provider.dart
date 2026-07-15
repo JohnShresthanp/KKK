@@ -14,8 +14,8 @@ class AdminProvider extends ChangeNotifier {
 
   bool _isLoading = false;
   String? _error;
-  final int _usersPage = 1;
-  final int _moviesPage = 1;
+  int _usersPage = 1;
+  int _moviesPage = 1;
 
   AdminDashboardStats get stats => _stats;
   List<AdminUserModel> get users => _users;
@@ -24,6 +24,13 @@ class AdminProvider extends ChangeNotifier {
   List<ReviewReportModel> get reportedReviews => _reportedReviews;
   bool get isLoading => _isLoading;
   String? get error => _error;
+  bool get hasMoreUsers => _users.length >= _usersPage * 20;
+  bool get hasMoreMovies => _movies.length >= _moviesPage * 20;
+
+  void resetPages() {
+    _usersPage = 1;
+    _moviesPage = 1;
+  }
 
   Future<void> loadDashboard() async {
     _isLoading = true;
@@ -39,18 +46,24 @@ class AdminProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> loadUsers({String? search, String? role}) async {
+  Future<void> loadUsers({String? search, String? role, bool append = false}) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
     try {
       final data = await _repository.getUsers(page: _usersPage, search: search, role: role);
-      _users = data.map((e) => AdminUserModel.fromJson(e as Map<String, dynamic>)).toList();
+      final newUsers = data.map((e) => AdminUserModel.fromJson(e as Map<String, dynamic>)).toList();
+      _users = append ? [..._users, ...newUsers] : newUsers;
     } catch (e) {
       _error = 'Failed to load users';
     }
     _isLoading = false;
     notifyListeners();
+  }
+
+  Future<void> loadMoreUsers({String? search, String? role}) async {
+    _usersPage++;
+    await loadUsers(search: search, role: role, append: true);
   }
 
   Future<bool> promoteUser(String userId, String newRole) async {
@@ -109,18 +122,24 @@ class AdminProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> loadMovies({String? search, String? genre}) async {
+  Future<void> loadMovies({String? search, String? genre, bool append = false}) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
     try {
       final data = await _repository.getMovies(page: _moviesPage, search: search, genre: genre);
-      _movies = data.map((e) => MovieModel.fromJson(e as Map<String, dynamic>)).toList();
+      final newMovies = data.map((e) => MovieModel.fromJson(e as Map<String, dynamic>)).toList();
+      _movies = append ? [..._movies, ...newMovies] : newMovies;
     } catch (e) {
       _error = 'Failed to load movies';
     }
     _isLoading = false;
     notifyListeners();
+  }
+
+  Future<void> loadMoreMovies({String? search, String? genre}) async {
+    _moviesPage++;
+    await loadMovies(search: search, genre: genre, append: true);
   }
 
   Future<bool> addMovie(Map<String, dynamic> movieData) async {

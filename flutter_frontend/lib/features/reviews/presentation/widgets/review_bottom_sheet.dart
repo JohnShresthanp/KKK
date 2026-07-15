@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_frontend/core/theme/colors.dart';
 import 'package:flutter_frontend/core/widgets/primary_button.dart';
+import 'package:flutter_frontend/core/services/profile_refresh_service.dart';
 import 'package:flutter_frontend/features/reviews/presentation/providers/review_provider.dart';
 
 class ReviewBottomSheet extends StatefulWidget {
@@ -131,9 +132,12 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
 
     if (success) {
       Navigator.pop(context, true);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Review submitted!')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Review submitted!')),
+        );
+      }
+      ProfileRefreshService.instance.notifyRefresh();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

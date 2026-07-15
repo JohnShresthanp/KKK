@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_frontend/core/auth_state.dart';
 import 'package:flutter_frontend/core/storage/secure_storage.dart';
 
 class AuthInterceptor extends Interceptor {
@@ -9,9 +10,10 @@ class AuthInterceptor extends Interceptor {
   AuthInterceptor({required this.dio, required this.secureStorage});
 
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+  Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     if (options.path == '/auth/refresh-token') {
-      return handler.next(options);
+      handler.next(options);
+      return;
     }
     final token = await secureStorage.getToken();
     if (token != null) {
@@ -21,7 +23,7 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) async {
+  Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
     if (err.response?.statusCode == 401 && !_isRefreshing) {
       final refreshToken = await secureStorage.getRefreshToken();
       if (refreshToken != null) {
@@ -36,8 +38,11 @@ class AuthInterceptor extends Interceptor {
             data: {'refreshToken': refreshToken},
           );
           if (response.statusCode == 200) {
-            final newToken = response.data['token'];
-            final newRefresh = response.data['refreshToken'];
+            final newToken = response.data['token'] as String?;
+            final newRefresh = response.data['refreshToken'] as String?;
+            if (newToken == null) {
+              throw Exception('No token in refresh response');
+            }
             await secureStorage.saveToken(newToken);
             if (newRefresh != null) {
               await secureStorage.saveRefreshToken(newRefresh);
@@ -49,9 +54,13 @@ class AuthInterceptor extends Interceptor {
           }
         } catch (_) {
           await secureStorage.clearAll();
+          AuthState.setAuthenticated(false);
         } finally {
           _isRefreshing = false;
         }
+      } else {
+        await secureStorage.clearAll();
+        AuthState.setAuthenticated(false);
       }
     }
     handler.next(err);

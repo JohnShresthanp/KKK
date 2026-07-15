@@ -2,6 +2,7 @@ import { prisma } from '../../lib/prisma.js';
 import { ApiError } from '../../utils/apiError.js';
 import { getPagination } from '../../utils/pagination.js';
 import { logActivity } from '../../utils/activityLogger.js';
+import { invalidateRecommendationCache } from '../../utils/recommendationClient.js';
 
 const publicUserSelect = {
     id: true,
@@ -175,12 +176,21 @@ export const toggleFollow = async ({ username, requesterId }) => {
         return { following: false, followerCount };
     }
 
-    await prisma.follow.create({
-        data: {
-            followerId: requesterId,
-            followingId: targetUser.id
+    try {
+        await prisma.follow.create({
+            data: {
+                followerId: requesterId,
+                followingId: targetUser.id
+            }
+        });
+    } catch (err) {
+        if (err.code === 'P2002') {
+            const followerCount = await prisma.follow.count({ where: { followingId: targetUser.id } });
+            return { following: true, followerCount };
         }
-    });
+        throw err;
+    }
+
     await logActivity({
         actorId: requesterId,
         type: 'FOLLOWED_USER',
@@ -433,11 +443,15 @@ export const updateGenrePreferences = async ({ userId, genres }) => {
         throw new ApiError(400, 'Genres must be an array');
     }
 
-    return prisma.user.update({
+    const result = await prisma.user.update({
         where: { id: userId },
         data: { genrePreferences: genres.map(String) },
         select: { id: true, username: true, genrePreferences: true }
     });
+
+    invalidateRecommendationCache(userId).catch(() => {});
+
+    return result;
 };
 
 export const getActivityFeed = async ({ userId, query }) => {

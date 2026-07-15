@@ -31,6 +31,7 @@ void main() async {
         final storage = SecureStorage();
         await storage.saveToken(token);
         if (refreshToken != null) await storage.saveRefreshToken(refreshToken);
+        AuthState.setAuthenticated(true);
       }
     }
   } catch (_) {}

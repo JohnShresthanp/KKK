@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_frontend/core/theme/colors.dart';
+import 'package:flutter_frontend/core/utils/error_handler.dart';
 import 'package:flutter_frontend/core/widgets/loading_indicator.dart';
+import 'package:flutter_frontend/core/widgets/error_widget.dart';
 import 'package:flutter_frontend/features/search/data/repository/search_repository_impl.dart';
 import 'package:flutter_frontend/features/search/presentation/widgets/search_result_card.dart';
 import 'package:flutter_frontend/shared/models/movie_model.dart';
@@ -19,6 +21,7 @@ class _SearchScreenState extends State<SearchScreen> {
   List<MovieModel> _results = [];
   bool _isLoading = false;
   bool _hasSearched = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -31,6 +34,7 @@ class _SearchScreenState extends State<SearchScreen> {
     setState(() {
       _isLoading = true;
       _hasSearched = true;
+      _error = null;
     });
 
     try {
@@ -40,7 +44,10 @@ class _SearchScreenState extends State<SearchScreen> {
         _isLoading = false;
       });
     } catch (e) {
-      setState(() => _isLoading = false);
+      setState(() {
+        _isLoading = false;
+        _error = extractErrorMessage(e);
+      });
     }
   }
 
@@ -73,6 +80,13 @@ class _SearchScreenState extends State<SearchScreen> {
       return LoadingIndicator();
     }
 
+    if (_error != null) {
+      return AppErrorWidget(
+        message: _error!,
+        onRetry: () => _search(_searchController.text),
+      );
+    }
+
     if (!_hasSearched) {
       return Center(
         child: Column(
@@ -95,15 +109,18 @@ class _SearchScreenState extends State<SearchScreen> {
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      itemCount: _results.length,
-      itemBuilder: (context, index) {
-        return SearchResultCard(
-          movie: _results[index],
-          onTap: () => context.push('/movies/${_results[index].id}'),
-        );
-      },
+    return RefreshIndicator(
+      onRefresh: () => _search(_searchController.text),
+      child: ListView.builder(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        itemCount: _results.length,
+        itemBuilder: (context, index) {
+          return SearchResultCard(
+            movie: _results[index],
+            onTap: () => context.push('/movies/${_results[index].id}'),
+          );
+        },
+      ),
     );
   }
 }

@@ -14,6 +14,10 @@ String formatVoteCount(int count) {
 String getImageUrl(String? path, {String size = 'w500'}) {
   if (path == null || path.isEmpty) return '';
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
-  if (path.startsWith('/uploads/')) return 'http://10.0.2.2:3000$path';
+  if (path.startsWith('/uploads/')) {
+    const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:3000/api');
+    final serverUrl = baseUrl.replaceAll('/api', '');
+    return '$serverUrl$path';
+  }
   return 'https://image.tmdb.org/t/p/$size$path';
 }

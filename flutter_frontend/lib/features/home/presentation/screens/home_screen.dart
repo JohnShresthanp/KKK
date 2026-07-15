@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_frontend/core/auth_state.dart';
 import 'package:flutter_frontend/core/theme/colors.dart';
 import 'package:flutter_frontend/core/widgets/loading_indicator.dart';
 import 'package:flutter_frontend/core/widgets/error_widget.dart';
@@ -90,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 movies: _provider.nowPlaying,
               ),
             const SizedBox(height: 24),
-            if (_provider.recommendedMovies.isNotEmpty)
+            if (AuthState.isAuthenticated && _provider.recommendedMovies.isNotEmpty)
               FilmRow(
                 title: 'Recommended for You',
                 movies: _provider.recommendedMovies,

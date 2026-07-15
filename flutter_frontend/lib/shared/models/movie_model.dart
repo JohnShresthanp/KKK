@@ -35,7 +35,7 @@ class MovieModel {
 
   factory MovieModel.fromJson(Map<String, dynamic> json) {
     return MovieModel(
-      id: json['id'] as String,
+      id: json['id'].toString(),
       title: json['title'] as String? ?? '',
       overview: json['description'] as String?,
       posterUrl: json['posterUrl'] as String?,

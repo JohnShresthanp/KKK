@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_frontend/core/network/api_constants.dart';
 import 'package:flutter_frontend/core/storage/secure_storage.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
@@ -14,7 +15,7 @@ class DioClient {
   DioClient._internal() {
     _dio = Dio(
       BaseOptions(
-        baseUrl: 'http://10.0.2.2:3000/api',
+        baseUrl: ApiConstants.baseUrl,
         connectTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 30),
         headers: {
@@ -26,8 +27,8 @@ class DioClient {
 
     _dio.interceptors.addAll([
       LoggingInterceptor(),
-      ErrorInterceptor(),
       AuthInterceptor(dio: _dio, secureStorage: _secureStorage),
+      ErrorInterceptor(),
     ]);
   }
 

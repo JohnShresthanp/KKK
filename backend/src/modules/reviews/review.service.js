@@ -2,6 +2,7 @@ import { prisma } from '../../lib/prisma.js';
 import { ApiError } from '../../utils/apiError.js';
 import { getPagination } from '../../utils/pagination.js';
 import { logActivity } from '../../utils/activityLogger.js';
+import { invalidateRecommendationCache } from '../../utils/recommendationClient.js';
 
 const publicUserSelect = {
     id: true,
@@ -100,6 +101,8 @@ export const createReview = async ({ userId, body }) => {
             reviewId: review.id
         }
     });
+
+    invalidateRecommendationCache(userId).catch(() => {});
 
     return review;
 };
@@ -212,7 +215,16 @@ export const toggleReviewLike = async ({ reviewId, userId }) => {
         return { liked: false, likeCount };
     }
 
-    await prisma.reviewLike.create({ data: { reviewId, userId } });
+    try {
+        await prisma.reviewLike.create({ data: { reviewId, userId } });
+    } catch (err) {
+        if (err.code === 'P2002') {
+            const likeCount = await prisma.reviewLike.count({ where: { reviewId } });
+            return { liked: true, likeCount };
+        }
+        throw err;
+    }
+
     await logActivity({
         actorId: userId,
         type: 'LIKED_REVIEW',

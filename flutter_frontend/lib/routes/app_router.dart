@@ -1,6 +1,8 @@
+import 'dart:convert' as json_lib;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_frontend/core/auth_state.dart';
+import 'package:flutter_frontend/core/storage/secure_storage.dart';
 import 'package:flutter_frontend/features/auth/presentation/screens/login_screen.dart';
 import 'package:flutter_frontend/features/auth/presentation/screens/otp_verification_screen.dart';
 import 'package:flutter_frontend/features/auth/presentation/screens/forgot_password_screen.dart';
@@ -12,6 +14,7 @@ import 'package:flutter_frontend/features/movies/presentation/screens/movie_deta
 import 'package:flutter_frontend/features/movies/presentation/screens/person_detail_screen.dart';
 import 'package:flutter_frontend/features/search/presentation/screens/search_screen.dart';
 import 'package:flutter_frontend/features/feed/presentation/screens/feed_screen.dart';
+import 'package:flutter_frontend/features/feed/presentation/screens/discover_screen.dart';
 import 'package:flutter_frontend/features/lists/presentation/screens/list_detail_screen.dart';
 import 'package:flutter_frontend/features/lists/presentation/screens/user_lists_screen.dart';
 import 'package:flutter_frontend/features/profile/presentation/screens/profile_screen.dart';
@@ -33,13 +36,16 @@ import 'package:flutter_frontend/features/moderator/presentation/screens/moderat
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final List<String> _authRequiredPaths = [
-  '/feed', '/profile', '/settings', '/admin', '/moderator', '/onboarding',
+  '/feed', '/profile', '/settings', '/onboarding',
 ];
+
+final List<String> _adminPaths = ['/admin'];
+final List<String> _moderatorPaths = ['/moderator'];
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/home',
-  redirect: (context, state) {
+  redirect: (context, state) async {
     final isLoggedIn = AuthState.isAuthenticated;
     final location = state.uri.toString();
 
@@ -48,6 +54,46 @@ final GoRouter appRouter = GoRouter(
     }
 
     if (location == '/login' && isLoggedIn) return '/home';
+
+    if (_adminPaths.any((p) => location == p || location.startsWith('$p/'))) {
+      if (!isLoggedIn) return '/login';
+      final storage = SecureStorage();
+      final userData = await storage.getUserData();
+      if (userData != null) {
+        try {
+          final data = Map<String, dynamic>.from(
+            // ignore: deprecated_member_use
+            json_lib.jsonDecode(userData) as Map,
+          );
+          final role = data['role'] as String? ?? 'user';
+          if (role != 'super_admin') return '/home';
+        } catch (_) {
+          return '/login';
+        }
+      } else {
+        return '/login';
+      }
+    }
+
+    if (_moderatorPaths.any((p) => location == p || location.startsWith('$p/'))) {
+      if (!isLoggedIn) return '/login';
+      final storage = SecureStorage();
+      final userData = await storage.getUserData();
+      if (userData != null) {
+        try {
+          final data = Map<String, dynamic>.from(
+            // ignore: deprecated_member_use
+            json_lib.jsonDecode(userData) as Map,
+          );
+          final role = data['role'] as String? ?? 'user';
+          if (role != 'super_admin' && role != 'moderator') return '/home';
+        } catch (_) {
+          return '/login';
+        }
+      } else {
+        return '/login';
+      }
+    }
 
     return null;
   },
@@ -173,6 +219,11 @@ final GoRouter appRouter = GoRouter(
       path: '/settings',
       name: 'settings',
       builder: (context, state) => const SettingsScreen(),
+    ),
+    GoRoute(
+      path: '/discover',
+      name: 'discover',
+      builder: (context, state) => const DiscoverScreen(),
     ),
     GoRoute(
       path: '/admin',

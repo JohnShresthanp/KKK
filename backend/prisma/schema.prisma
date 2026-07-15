@@ -93,6 +93,8 @@ model Movie {
   @@index([title])
   @@index([source])
   @@index([language])
+  @@index([releaseDate])
+  @@index([source, createdAt])
 }
 
 model NepaliMovieDetail {
@@ -169,6 +171,7 @@ model Review {
   @@unique([userId, movieId])
   @@index([movieId])
   @@index([userId])
+  @@index([isFlagged, isDeleted])
 }
 
 model ReviewLike {

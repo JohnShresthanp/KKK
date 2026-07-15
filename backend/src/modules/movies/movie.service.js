@@ -280,6 +280,10 @@ export const getMovieById = async (id) => {
         return syncTmdbMovieById(id);
     }
 
+    if (!isUuid) {
+        throw new ApiError(400, 'Invalid movie ID format');
+    }
+
     let movie = await prisma.movie.findUnique({
         where: { id },
         include: movieInclude

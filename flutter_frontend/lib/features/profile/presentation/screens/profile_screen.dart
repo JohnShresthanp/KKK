@@ -6,6 +6,7 @@ import 'package:flutter_frontend/core/theme/colors.dart';
 import 'package:flutter_frontend/core/utils/error_handler.dart';
 import 'package:flutter_frontend/core/storage/secure_storage.dart';
 import 'package:flutter_frontend/core/widgets/loading_indicator.dart';
+import 'package:flutter_frontend/core/services/profile_refresh_service.dart';
 import 'package:flutter_frontend/features/admin/presentation/providers/moderator_provider.dart';
 import 'package:flutter_frontend/features/profile/data/repository/profile_repository_impl.dart';
 import 'package:flutter_frontend/features/reviews/data/repository/review_repository_impl.dart';
@@ -54,6 +55,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.initState();
     _checkModerator();
     _loadProfile();
+    // Listen for refresh triggers from other screens (reviews, likes, watchlist)
+    ProfileRefreshService.instance.refreshTrigger.addListener(_onRefreshTrigger);
+  }
+
+  @override
+  void dispose() {
+    ProfileRefreshService.instance.refreshTrigger.removeListener(_onRefreshTrigger);
+    super.dispose();
+  }
+
+  void _onRefreshTrigger() {
+    if (mounted) {
+      _loadProfile();
+    }
   }
 
   Future<void> _checkModerator() async {
@@ -122,52 +137,58 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _toggleFollow() async {
     if (_followLoading || _user == null) return;
+    final wasFollowing = _isFollowing;
+    final originalUser = _user!;
+    final originalCount = _user!.followerCount;
     setState(() => _followLoading = true);
     try {
       if (_isFollowing) {
         await _repository.unfollowUser(_user!.username);
         _isFollowing = false;
         _user = UserModel(
-          id: _user!.id,
-          username: _user!.username,
-          email: _user!.email,
-          displayName: _user!.displayName,
-          avatarUrl: _user!.avatarUrl,
-          bio: _user!.bio,
-          role: _user!.role,
-          isVerified: _user!.isVerified,
+          id: originalUser.id,
+          username: originalUser.username,
+          email: originalUser.email,
+          displayName: originalUser.displayName,
+          avatarUrl: originalUser.avatarUrl,
+          bio: originalUser.bio,
+          role: originalUser.role,
+          isVerified: originalUser.isVerified,
           isFollowing: false,
-          followerCount: (_user!.followerCount - 1).clamp(0, 999999),
-          followingCount: _user!.followingCount,
-          reviewCount: _user!.reviewCount,
-          listCount: _user!.listCount,
-          likedMovies: _user!.likedMovies,
-          watchedMovies: _user!.watchedMovies,
-          createdAt: _user!.createdAt,
+          followerCount: (originalCount - 1).clamp(0, 999999),
+          followingCount: originalUser.followingCount,
+          reviewCount: originalUser.reviewCount,
+          listCount: originalUser.listCount,
+          likedMovies: originalUser.likedMovies,
+          watchedMovies: originalUser.watchedMovies,
+          createdAt: originalUser.createdAt,
         );
       } else {
         await _repository.followUser(_user!.username);
         _isFollowing = true;
         _user = UserModel(
-          id: _user!.id,
-          username: _user!.username,
-          email: _user!.email,
-          displayName: _user!.displayName,
-          avatarUrl: _user!.avatarUrl,
-          bio: _user!.bio,
-          role: _user!.role,
-          isVerified: _user!.isVerified,
+          id: originalUser.id,
+          username: originalUser.username,
+          email: originalUser.email,
+          displayName: originalUser.displayName,
+          avatarUrl: originalUser.avatarUrl,
+          bio: originalUser.bio,
+          role: originalUser.role,
+          isVerified: originalUser.isVerified,
           isFollowing: true,
-          followerCount: _user!.followerCount + 1,
-          followingCount: _user!.followingCount,
-          reviewCount: _user!.reviewCount,
-          listCount: _user!.listCount,
-          likedMovies: _user!.likedMovies,
-          watchedMovies: _user!.watchedMovies,
-          createdAt: _user!.createdAt,
+          followerCount: originalCount + 1,
+          followingCount: originalUser.followingCount,
+          reviewCount: originalUser.reviewCount,
+          listCount: originalUser.listCount,
+          likedMovies: originalUser.likedMovies,
+          watchedMovies: originalUser.watchedMovies,
+          createdAt: originalUser.createdAt,
         );
       }
-    } catch (_) {}
+    } catch (_) {
+      _isFollowing = wasFollowing;
+      _user = originalUser;
+    }
     _followLoading = false;
     if (mounted) setState(() {});
   }

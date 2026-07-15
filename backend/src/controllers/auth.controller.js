@@ -7,7 +7,9 @@ import {
     registerSchema,
     loginSchema,
     forgotPasswordSchema,
-    resetPasswordSchema
+    resetPasswordSchema,
+    verifyOtpSchema,
+    resendOtpSchema
 } from '../validators/auth.validator.js';
 import { sendPasswordResetEmail, sendVerificationEmail, sendOtpEmail } from '../utils/email.js';
 import { createSecureToken, getExpiryDate, hashToken } from '../utils/tokens.js';
@@ -140,10 +142,17 @@ export const registerUser = asyncController(async (req, res) => {
 });
 
 export const verifyOtp = asyncController(async (req, res) => {
-    const { email, otp } = req.body;
-
-    if (!email || !otp) {
-        return res.status(400).json({ message: 'Email and verification code are required' });
+    let email, otp;
+    try {
+        ({ email, otp } = verifyOtpSchema.parse(req.body));
+    } catch (error) {
+        if (error instanceof z.ZodError) {
+            return res.status(400).json({
+                message: 'Validation error',
+                errors: validationErrors(error)
+            });
+        }
+        throw error;
     }
 
     const result = await verifyStoredOtp(email, otp);
@@ -152,10 +161,10 @@ export const verifyOtp = asyncController(async (req, res) => {
         return res.status(400).json({ message: result.message });
     }
 
-    const { user, error: createError } = await completeRegistration(email);
+    const { success, user, message: createMessage } = await completeRegistration(email);
 
-    if (!user) {
-        throw new Error(createError || 'Failed to create account');
+    if (!success || !user) {
+        throw new Error(createMessage || 'Failed to create account');
     }
 
     const token = generateToken(user);
@@ -170,10 +179,17 @@ export const verifyOtp = asyncController(async (req, res) => {
 });
 
 export const resendOtpCode = asyncController(async (req, res) => {
-    const { email } = req.body;
-
-    if (!email) {
-        return res.status(400).json({ message: 'Email is required' });
+    let email;
+    try {
+        ({ email } = resendOtpSchema.parse(req.body));
+    } catch (error) {
+        if (error instanceof z.ZodError) {
+            return res.status(400).json({
+                message: 'Validation error',
+                errors: validationErrors(error)
+            });
+        }
+        throw error;
     }
 
     const result = await resendOtp(email);
@@ -456,11 +472,15 @@ export const handleOAuthCallback = asyncController((req, res) => {
     } catch (_) {}
 
     if (redirectUri) {
-        // Mobile app — redirect to deep link scheme
-        const url = new URL(redirectUri);
-        url.searchParams.set('token', token);
-        url.searchParams.set('refreshToken', refreshToken);
-        return res.redirect(url.toString());
+        // Mobile app — redirect to deep link scheme (only allow cine:// scheme)
+        try {
+            const url = new URL(redirectUri);
+            if (url.protocol === 'cine:') {
+                url.searchParams.set('token', token);
+                url.searchParams.set('refreshToken', refreshToken);
+                return res.redirect(url.toString());
+            }
+        } catch (_) {}
     }
 
     if (process.env.OAUTH_SUCCESS_REDIRECT_URL) {
@@ -504,7 +524,7 @@ export const googleMobileLogin = asyncController(async (req, res) => {
         where: {
             OR: [
                 { email },
-                { AND: { auth_provider: 'google', provider_id: googleId } }
+                { AND: [{ auth_provider: 'google' }, { provider_id: googleId }] }
             ]
         }
     });
@@ -527,26 +547,29 @@ export const googleMobileLogin = asyncController(async (req, res) => {
             username = `${username}${Date.now().toString(36)}`;
         }
 
-        user = await prisma.user.create({
-            data: {
-                username,
-                email,
-                auth_provider: 'google',
-                provider_id: googleId,
-                avatar_url: picture,
-                is_email_verified: true,
-                last_login_at: new Date()
-            }
-        });
+        user = await prisma.$transaction(async (tx) => {
+            const newUser = await tx.user.create({
+                data: {
+                    username,
+                    email,
+                    auth_provider: 'google',
+                    provider_id: googleId,
+                    avatar_url: picture,
+                    is_email_verified: true,
+                    last_login_at: new Date()
+                }
+            });
 
-        const systemLists = [
-            { name: 'Watchlist', systemType: 'watchlist', isSystem: true },
-            { name: 'Liked Movies', systemType: 'liked', isSystem: true },
-            { name: 'Watched', systemType: 'watched', isSystem: true }
-        ];
-        await prisma.list.createMany({
-            data: systemLists.map((l) => ({ ...l, userId: user.id })),
-            skipDuplicates: true
+            await tx.list.createMany({
+                data: [
+                    { userId: newUser.id, name: 'Watchlist', isSystem: true, systemType: 'watchlist' },
+                    { userId: newUser.id, name: 'Liked Movies', isSystem: true, systemType: 'liked' },
+                    { userId: newUser.id, name: 'Watched', isSystem: true, systemType: 'watched' }
+                ],
+                skipDuplicates: true
+            });
+
+            return newUser;
         });
     }
 

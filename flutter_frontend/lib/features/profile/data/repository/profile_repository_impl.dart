@@ -36,6 +36,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<bool> isFollowing(String username) async {
-    return false;
+    final data = await _remoteDataSource.getProfile(username);
+    return data['isFollowing'] as bool? ?? false;
   }
 }

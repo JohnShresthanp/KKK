@@ -42,7 +42,7 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
     final role = data['role'] as String? ?? 'user';
     if (mounted) {
       setState(() {
-        _isModerator = role == 'moderator' || role == 'super_admin';
+        _isModerator = role == 'admin' || role == 'super_admin';
       });
     }
   }

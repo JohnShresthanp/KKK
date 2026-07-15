@@ -44,6 +44,7 @@ class AdminUserModel {
   final String? avatarUrl;
   final bool isVerified;
   final bool isBanned;
+  final bool isFlagged;
   final DateTime? createdAt;
 
   const AdminUserModel({
@@ -54,6 +55,7 @@ class AdminUserModel {
     this.avatarUrl,
     this.isVerified = false,
     this.isBanned = false,
+    this.isFlagged = false,
     this.createdAt,
   });
 
@@ -66,6 +68,7 @@ class AdminUserModel {
       avatarUrl: json['avatarUrl'] as String? ?? json['avatar_url'] as String?,
       isVerified: json['isEmailVerified'] as bool? ?? json['is_email_verified'] as bool? ?? false,
       isBanned: json['isBanned'] as bool? ?? false,
+      isFlagged: json['isFlagged'] as bool? ?? false,
       createdAt: _parseDate(json['createdAt'] ?? json['created_at']),
     );
   }

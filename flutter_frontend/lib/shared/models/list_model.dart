@@ -8,6 +8,7 @@ class ListModel {
   final bool isPublic;
   final bool isSystem;
   final bool isCurated;
+  final String? systemType;
   final int movieCount;
   final int followerCount;
   final bool isFollowing;
@@ -25,6 +26,7 @@ class ListModel {
     this.isPublic = true,
     this.isSystem = false,
     this.isCurated = false,
+    this.systemType,
     this.movieCount = 0,
     this.followerCount = 0,
     this.isFollowing = false,
@@ -54,10 +56,14 @@ class ListModel {
       description: json['description'] as String?,
       userId: json['userId'] as int? ?? json['user_id'] as int? ?? 0,
       username: json['username'] as String?,
+      coverImage: json['coverImage'] as String?,
       isPublic: json['isPrivate'] is bool ? !(json['isPrivate'] as bool) : true,
       isSystem: json['isSystem'] as bool? ?? json['is_system'] as bool? ?? false,
       isCurated: json['isCurated'] as bool? ?? false,
+      systemType: json['systemType'] as String? ?? json['system_type'] as String?,
       movieCount: count?['movies'] as int? ?? movieItems?.length ?? 0,
+      followerCount: json['followerCount'] as int? ?? json['follower_count'] as int? ?? 0,
+      isFollowing: json['isFollowing'] as bool? ?? false,
       movies: movieItems,
       createdAt: _parseDate(json['createdAt'] ?? json['created_at']),
       updatedAt: _parseDate(json['updatedAt'] ?? json['updated_at']),

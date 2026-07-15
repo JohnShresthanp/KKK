@@ -1,6 +1,8 @@
 import express from 'express';
 import { authenticate, optionalAuthenticate } from '../../middlewares/auth.middleware.js';
 import { avatarUpload } from '../../middlewares/upload.js';
+import { validate } from '../../middlewares/validate.js';
+import { updateProfileSchema } from '../../validators/user.validator.js';
 import {
     activityFeed,
     diary,
@@ -18,7 +20,7 @@ import {
 const router = express.Router();
 
 router.get('/feed/activity', authenticate, activityFeed);
-router.put('/me/profile', authenticate, avatarUpload.single('avatar'), updateMe);
+router.put('/me/profile', authenticate, avatarUpload.single('avatar'), validate(updateProfileSchema), updateMe);
 router.put('/me/genres', authenticate, updateGenres);
 router.get('/:username', optionalAuthenticate, show);
 router.get('/:username/stats', userStats);

@@ -12,7 +12,7 @@ const hydrateUser = async (token) => {
             role: true,
             avatar_url: true,
             isBanned: true,
-            tokenVersion: true
+            token_version: true
         }
     });
 
@@ -26,13 +26,13 @@ const hydrateUser = async (token) => {
         throw error;
     }
 
-    if (payload.tokenVersion !== undefined && payload.tokenVersion !== user.tokenVersion) {
+    if (payload.tokenVersion !== undefined && payload.tokenVersion !== user.token_version) {
         const error = new Error('Token revoked. Please log in again.');
         error.statusCode = 401;
         throw error;
     }
 
-    const { tokenVersion, ...userWithoutVersion } = user;
+    const { token_version, ...userWithoutVersion } = user;
     return {
         ...payload,
         ...userWithoutVersion

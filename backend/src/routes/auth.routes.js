@@ -12,6 +12,8 @@ import {
     googleMobileLogin
 } from '../controllers/auth.controller.js';
 import passport from '../config/passport.js';
+import { verifyRefreshToken, generateToken, generateRefreshToken } from '../utils/jwt.js';
+import { prisma } from '../lib/prisma.js';
 
 import {
     getAllUsers,
@@ -126,9 +128,6 @@ router.get('/profile/me', authenticate, async (req, res) => {
 
 // Refresh token endpoint
 router.post('/refresh-token', async (req, res) => {
-    const { verifyRefreshToken, generateToken, generateRefreshToken } = await import('../utils/jwt.js');
-    const { prisma } = await import('../lib/prisma.js');
-    
     try {
         const { refreshToken } = req.body;
         if (!refreshToken) return res.status(400).json({ message: 'Refresh token required' });
@@ -160,12 +159,15 @@ router.post('/refresh-token', async (req, res) => {
 
 // Logout endpoint - increments token_version to invalidate refresh tokens
 router.post('/logout', authenticate, async (req, res) => {
-    const { prisma } = await import('../lib/prisma.js');
-    await prisma.user.update({
-        where: { id: req.user.id },
-        data: { token_version: { increment: 1 } }
-    });
-    res.json({ message: 'Logged out successfully' });
+    try {
+        await prisma.user.update({
+            where: { id: req.user.id },
+            data: { token_version: { increment: 1 } }
+        });
+        res.json({ message: 'Logged out successfully' });
+    } catch (error) {
+        res.status(500).json({ message: 'Failed to logout' });
+    }
 });
 
 export default router;

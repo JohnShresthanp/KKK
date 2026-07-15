@@ -9,8 +9,10 @@ import 'package:flutter_frontend/core/utils/helpers.dart';
 import 'package:flutter_frontend/core/widgets/loading_indicator.dart';
 import 'package:flutter_frontend/core/widgets/error_widget.dart';
 import 'package:flutter_frontend/core/storage/secure_storage.dart';
+import 'package:flutter_frontend/core/services/profile_refresh_service.dart';
 import 'package:flutter_frontend/features/admin/presentation/providers/moderator_provider.dart';
 import 'package:flutter_frontend/features/lists/data/repository/list_repository_impl.dart';
+import 'package:flutter_frontend/shared/models/list_model.dart';
 import 'package:flutter_frontend/features/movies/presentation/providers/movie_provider.dart';
 import 'package:flutter_frontend/features/movies/presentation/widgets/movie_backdrop.dart';
 import 'package:flutter_frontend/features/movies/presentation/widgets/movie_info_section.dart';
@@ -72,27 +74,40 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
       final lists = await _listRepository.getLists();
 
       final likedList = lists.where((l) => l.isSystem && l.name == 'Liked Movies').toList();
+      final watchedList = lists.where((l) => l.isSystem && l.name == 'Watched').toList();
+      final watchlist = lists.where((l) => l.isSystem && (l.name == 'Watchlist' || l.name == 'watchlist')).toList();
+
+      final futures = <Future<ListModel>>[];
       if (likedList.isNotEmpty) {
         _likedListId = likedList.first.id;
-        final detail = await _listRepository.getListDetail(_likedListId!);
+        futures.add(_listRepository.getListDetail(_likedListId!));
+      }
+      if (watchedList.isNotEmpty) {
+        _watchedListId = watchedList.first.id;
+        futures.add(_listRepository.getListDetail(_watchedListId!));
+      }
+      if (watchlist.isNotEmpty) {
+        _watchlistId = watchlist.first.id;
+        futures.add(_listRepository.getListDetail(_watchlistId!));
+      }
+
+      final details = await Future.wait(futures);
+
+      int idx = 0;
+      if (likedList.isNotEmpty && idx < details.length) {
+        final detail = details[idx++];
         if (detail.movies != null) {
           _isLiked = detail.movies!.any((m) => m.id == widget.movieId);
         }
       }
-
-      final watchedList = lists.where((l) => l.isSystem && l.name == 'Watched').toList();
-      if (watchedList.isNotEmpty) {
-        _watchedListId = watchedList.first.id;
-        final detail = await _listRepository.getListDetail(_watchedListId!);
+      if (watchedList.isNotEmpty && idx < details.length) {
+        final detail = details[idx++];
         if (detail.movies != null) {
           _isWatched = detail.movies!.any((m) => m.id == widget.movieId);
         }
       }
-
-      final watchlist = lists.where((l) => l.isSystem && (l.name == 'Watchlist' || l.name == 'watchlist')).toList();
-      if (watchlist.isNotEmpty) {
-        _watchlistId = watchlist.first.id;
-        final detail = await _listRepository.getListDetail(_watchlistId!);
+      if (watchlist.isNotEmpty && idx < details.length) {
+        final detail = details[idx++];
         if (detail.movies != null) {
           _isInWatchlist = detail.movies!.any((m) => m.id == widget.movieId);
         }
@@ -129,6 +144,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
     }
     _likeLoading = false;
     if (mounted) setState(() {});
+    ProfileRefreshService.instance.notifyRefresh();
   }
 
   Future<void> _toggleWatched() async {
@@ -158,6 +174,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
     }
     _watchedLoading = false;
     if (mounted) setState(() {});
+    ProfileRefreshService.instance.notifyRefresh();
   }
 
   Future<void> _toggleWatchlist() async {
@@ -187,11 +204,13 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
     }
     _watchlistLoading = false;
     if (mounted) setState(() {});
+    ProfileRefreshService.instance.notifyRefresh();
   }
 
   @override
   void dispose() {
     _provider.dispose();
+    _reviewProvider.dispose();
     super.dispose();
   }
 
@@ -222,8 +241,14 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
     final movie = _provider.movie;
     if (movie == null) return const SizedBox.shrink();
 
-    return CustomScrollView(
-      slivers: [
+    return RefreshIndicator(
+      onRefresh: () async {
+        await _provider.loadMovieDetail(widget.movieId);
+        await _reviewProvider.loadMovieReviews(widget.movieId);
+        await _loadListStates();
+      },
+      child: CustomScrollView(
+        slivers: [
         MovieBackdrop(
           backdropPath: movie.backdropPath,
           title: movie.title,
@@ -349,6 +374,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
           ),
         ),
       ],
+      ),
     );
   }
 }

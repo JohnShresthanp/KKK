@@ -1,6 +1,7 @@
 import { prisma } from '../../lib/prisma.js';
 import { ApiError } from '../../utils/apiError.js';
 import { logActivity } from '../../utils/activityLogger.js';
+import { invalidateRecommendationCache } from '../../utils/recommendationClient.js';
 
 const listInclude = {
     movies: {
@@ -190,6 +191,8 @@ export const addMovieToList = async ({ listId, userId, body }) => {
             posterUrl: movie.posterUrl
         }
     });
+
+    invalidateRecommendationCache(userId).catch(() => {});
 
     return prisma.list.findUnique({
         where: { id: listId },
