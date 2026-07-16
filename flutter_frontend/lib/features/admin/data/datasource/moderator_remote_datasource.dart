@@ -23,6 +23,16 @@ class ModeratorRemoteDataSource {
     await _dioClient.post('${ApiConstants.adminReviews}/$reviewId/flag');
   }
 
+  Future<void> submitReviewReport(String reviewId, String reason, {String? description}) async {
+    await _dioClient.post(
+      '/reviews/$reviewId/report',
+      data: {
+        'reason': reason,
+        if (description != null && description.isNotEmpty) 'description': description,
+      },
+    );
+  }
+
   Future<void> flagUser(String userId, {String? reason}) async {
     await _dioClient.post(
       '${ApiConstants.moderatorFlagUser}/$userId/flag',

@@ -11,25 +11,30 @@ class AdminProvider extends ChangeNotifier {
   List<MovieModel> _movies = [];
   List<FlaggedReviewModel> _flaggedReviews = [];
   List<ReviewReportModel> _reportedReviews = [];
+  List<ReviewReportModel> _reviewReports = [];
 
   bool _isLoading = false;
   String? _error;
   int _usersPage = 1;
   int _moviesPage = 1;
+  int _reportsPage = 1;
 
   AdminDashboardStats get stats => _stats;
   List<AdminUserModel> get users => _users;
   List<MovieModel> get movies => _movies;
   List<FlaggedReviewModel> get flaggedReviews => _flaggedReviews;
   List<ReviewReportModel> get reportedReviews => _reportedReviews;
+  List<ReviewReportModel> get reviewReports => _reviewReports;
   bool get isLoading => _isLoading;
   String? get error => _error;
   bool get hasMoreUsers => _users.length >= _usersPage * 20;
   bool get hasMoreMovies => _movies.length >= _moviesPage * 20;
+  bool get hasMoreReports => _reviewReports.length >= _reportsPage * 20;
 
   void resetPages() {
     _usersPage = 1;
     _moviesPage = 1;
+    _reportsPage = 1;
   }
 
   Future<void> loadDashboard() async {
@@ -264,6 +269,69 @@ class AdminProvider extends ChangeNotifier {
       return true;
     } catch (e) {
       _error = 'Failed to warn user';
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<void> loadReviewReports({String? status, String? reason, bool append = false}) async {
+    _isLoading = true;
+    _error = null;
+    notifyListeners();
+    try {
+      final result = await _repository.getReviewReports(
+        page: _reportsPage,
+        limit: 20,
+        status: status,
+        reason: reason,
+      );
+      final reportsData = result['data'] as List<dynamic>? ?? [];
+      final parsed = reportsData.map((e) => ReviewReportModel.fromAdminJson(e as Map<String, dynamic>)).toList();
+      _reviewReports = append ? [..._reviewReports, ...parsed] : parsed;
+    } catch (e) {
+      _error = 'Failed to load review reports';
+    }
+    _isLoading = false;
+    notifyListeners();
+  }
+
+  Future<void> loadMoreReviewReports({String? status, String? reason}) async {
+    _reportsPage++;
+    await loadReviewReports(status: status, reason: reason, append: true);
+  }
+
+  Future<bool> updateReportStatus(String reportId, String status) async {
+    try {
+      await _repository.updateReportStatus(reportId, status);
+      _reviewReports = _reviewReports.where((r) => r.reportId != reportId).toList();
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _error = 'Failed to update report status';
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<bool> deleteReviewFromReport(String reportId) async {
+    try {
+      await _repository.deleteReviewFromReport(reportId);
+      _reviewReports = _reviewReports.where((r) => r.reportId != reportId).toList();
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _error = 'Failed to delete review';
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<bool> submitReviewReport(String reviewId, String reason, {String? description}) async {
+    try {
+      await _repository.submitReviewReport(reviewId, reason, description: description);
+      return true;
+    } catch (e) {
+      _error = 'Failed to submit report';
       notifyListeners();
       return false;
     }

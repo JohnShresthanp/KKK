@@ -149,10 +149,12 @@ class ReviewReportModel {
   final double rating;
   final String reviewerName;
   final int reviewerId;
+  final String? reviewerAvatar;
   final String reportReason;
   final String reporterName;
   final int reporterId;
   final int reportCount;
+  final String status;
   final DateTime? reportedAt;
 
   const ReviewReportModel({
@@ -164,10 +166,12 @@ class ReviewReportModel {
     this.rating = 0,
     required this.reviewerName,
     required this.reviewerId,
+    this.reviewerAvatar,
     required this.reportReason,
     required this.reporterName,
     required this.reporterId,
     this.reportCount = 1,
+    this.status = 'PENDING',
     this.reportedAt,
   });
 
@@ -185,11 +189,37 @@ class ReviewReportModel {
       rating: (review['rating'] as num?)?.toDouble() ?? 0,
       reviewerName: author?['username'] as String? ?? json['reviewerName'] as String? ?? '',
       reviewerId: author?['id'] as int? ?? json['reviewerId'] as int? ?? 0,
+      reviewerAvatar: author?['avatar_url'] as String? ?? json['reviewerAvatar'] as String?,
       reportReason: json['reason'] as String? ?? json['reportReason'] as String? ?? '',
       reporterName: reporter?['username'] as String? ?? json['reporterName'] as String? ?? '',
       reporterId: reporter?['id'] as int? ?? json['reporterId'] as int? ?? 0,
       reportCount: json['reportCount'] as int? ?? 1,
+      status: json['status'] as String? ?? 'PENDING',
       reportedAt: _parseDate(json['createdAt'] ?? json['reportedAt']),
+    );
+  }
+
+  factory ReviewReportModel.fromAdminJson(Map<String, dynamic> json) {
+    final review = json['review'] as Map<String, dynamic>? ?? {};
+    final movie = review['movie'] as Map<String, dynamic>?;
+    final author = review['user'] as Map<String, dynamic>?;
+    final reporter = json['reporter'] as Map<String, dynamic>?;
+    return ReviewReportModel(
+      reportId: json['id'] as String? ?? '',
+      reviewId: review['id'] as String? ?? json['reviewId'] as String? ?? '',
+      movieTitle: movie?['title'] as String? ?? '',
+      movieId: review['movieId'] as String? ?? movie?['id'] as String? ?? '',
+      reviewContent: review['body'] as String? ?? '',
+      rating: (review['rating'] as num?)?.toDouble() ?? 0,
+      reviewerName: author?['username'] as String? ?? '',
+      reviewerId: author?['id'] as int? ?? 0,
+      reviewerAvatar: author?['avatar_url'] as String?,
+      reportReason: json['reason'] as String? ?? '',
+      reporterName: reporter?['username'] as String? ?? '',
+      reporterId: reporter?['id'] as int? ?? 0,
+      reportCount: json['reportCount'] as int? ?? 1,
+      status: json['status'] as String? ?? 'PENDING',
+      reportedAt: _parseDate(json['createdAt'] as String?),
     );
   }
 

@@ -26,4 +26,8 @@ class ModeratorRepositoryImpl {
   Future<List<dynamic>> getFlaggedUsers() async {
     return await _remoteDataSource.getFlaggedUsers();
   }
+
+  Future<void> submitReviewReport(String reviewId, String reason, {String? description}) async {
+    await _remoteDataSource.submitReviewReport(reviewId, reason, description: description);
+  }
 }

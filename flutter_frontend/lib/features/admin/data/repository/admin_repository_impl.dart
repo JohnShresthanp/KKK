@@ -74,4 +74,24 @@ class AdminRepositoryImpl {
   Future<List<dynamic>> getFlaggedUsers() async {
     return await _remoteDataSource.getFlaggedUsers();
   }
+
+  Future<Map<String, dynamic>> getReviewReports({int page = 1, int limit = 20, String? status, String? reason, String? movieId, int? reporterId, String sort = 'createdAt', String order = 'desc'}) async {
+    return await _remoteDataSource.getReviewReports(page: page, limit: limit, status: status, reason: reason, movieId: movieId, reporterId: reporterId, sort: sort, order: order);
+  }
+
+  Future<Map<String, dynamic>> getReviewReportById(String reportId) async {
+    return await _remoteDataSource.getReviewReportById(reportId);
+  }
+
+  Future<void> updateReportStatus(String reportId, String status) async {
+    await _remoteDataSource.updateReportStatus(reportId, status);
+  }
+
+  Future<void> deleteReviewFromReport(String reportId) async {
+    await _remoteDataSource.deleteReviewFromReport(reportId);
+  }
+
+  Future<void> submitReviewReport(String reviewId, String reason, {String? description}) async {
+    await _remoteDataSource.submitReviewReport(reviewId, reason, description: description);
+  }
 }

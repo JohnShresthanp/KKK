@@ -41,6 +41,7 @@ model User {
   token_version                Int            @default(0)
   genrePreferences             String[]       @default([])
   favorites                    Favorite[]
+  reports                      ReviewReport[]
 
   @@unique([auth_provider, provider_id])
   @@index([email], map: "idx_users_email")
@@ -167,11 +168,37 @@ model Review {
   movie           Movie           @relation(fields: [movieId], references: [id], onDelete: Cascade)
   likes           ReviewLike[]
   comments        ReviewComment[]
+  reports         ReviewReport[]
 
   @@unique([userId, movieId])
   @@index([movieId])
   @@index([userId])
   @@index([isFlagged, isDeleted])
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+  DISMISSED
+  ACTION_TAKEN
+}
+
+model ReviewReport {
+  id          String       @id @default(uuid()) @db.Uuid
+  reviewId    String       @db.Uuid
+  reporterId  Int
+  reason      String
+  description String?      @db.Text
+  status      ReportStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  review      Review       @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  reporter    User         @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@unique([reviewId, reporterId])
+  @@index([reviewId])
+  @@index([reporterId])
+  @@index([status])
 }
 
 model ReviewLike {

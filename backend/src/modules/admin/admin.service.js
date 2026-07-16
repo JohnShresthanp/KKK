@@ -306,6 +306,7 @@ export const getAdminStats = async () => {
         totalReviews,
         flaggedReviews,
         flaggedUsers,
+        pendingReports,
         newUsersThisWeek,
         newReviewsThisWeek,
         recentMovies
@@ -319,6 +320,7 @@ export const getAdminStats = async () => {
         prisma.review.count(),
         prisma.review.count({ where: { isFlagged: true, isDeleted: false } }),
         prisma.user.count({ where: { isFlagged: true, isBanned: false } }),
+        prisma.reviewReport.count({ where: { status: 'PENDING' } }),
         prisma.user.count({ where: { created_at: { gte: since } } }),
         prisma.review.count({ where: { createdAt: { gte: since } } }),
         prisma.movie.count({ where: { createdAt: { gte: since } } })
@@ -336,7 +338,7 @@ export const getAdminStats = async () => {
         totalReviews,
         flaggedReviews,
         flaggedUsers,
-        pendingReports: 0,
+        pendingReports,
         recentMovies,
         totalNepaliMovies: nepaliMovies,
         newUsersThisWeek,

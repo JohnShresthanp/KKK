@@ -57,6 +57,17 @@ class ModeratorProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> submitReviewReport(String reviewId, String reason, {String? description}) async {
+    try {
+      await _repository.submitReviewReport(reviewId, reason, description: description);
+      return true;
+    } catch (e) {
+      _error = 'Failed to submit report';
+      notifyListeners();
+      return false;
+    }
+  }
+
   Future<bool> flagUser(String userId, {String? reason}) async {
     try {
       await _repository.flagUser(userId, reason: reason);

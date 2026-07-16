@@ -8,6 +8,7 @@ import 'package:flutter_frontend/shared/models/review_model.dart';
 import 'package:flutter_frontend/features/reviews/presentation/providers/review_provider.dart';
 import 'package:flutter_frontend/features/admin/presentation/providers/moderator_provider.dart';
 import 'package:flutter_frontend/features/admin/presentation/widgets/flag_dialog.dart';
+import 'package:flutter_frontend/features/admin/presentation/widgets/report_review_sheet.dart';
 
 class MovieReviewCard extends StatelessWidget {
   final ReviewModel review;
@@ -167,6 +168,19 @@ class MovieReviewCard extends StatelessWidget {
                     },
                   ),
                   child: const Icon(Icons.flag_outlined, color: AppColors.warning, size: 18),
+                ),
+              ] else if (currentUserId != null && r.userId.toString() != currentUserId) ...[
+                const SizedBox(width: 16),
+                GestureDetector(
+                  onTap: () => showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (_) => ReportReviewSheet(
+                      reviewId: r.id,
+                      moderatorProvider: moderatorProvider,
+                    ),
+                  ),
+                  child: const Icon(Icons.report_outlined, color: AppColors.error, size: 18),
                 ),
               ],
             ],

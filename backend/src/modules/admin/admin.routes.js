@@ -4,6 +4,13 @@ import { requireAuth } from '../../middlewares/auth.middleware.js';
 import { requireRole } from '../../middlewares/role.middleware.js';
 import { validate } from '../../middlewares/validate.js';
 import { updateRoleSchema, banUserSchema } from '../../validators/admin.validator.js';
+import { updateReportStatusSchema } from '../../validators/review-report.validator.js';
+import {
+    list as reportList,
+    show as reportShow,
+    updateStatus as reportUpdateStatus,
+    deleteReview as reportDeleteReview,
+} from '../review-reports/review-report.controller.js';
 import {
     addCast,
     allMovies,
@@ -64,5 +71,10 @@ router.post('/persons', requireAuth, requireRole('moderator', 'super_admin'), cr
 router.post('/cast', requireAuth, requireRole('moderator', 'super_admin'), addCast);
 router.delete('/cast/:id', requireAuth, requireRole('moderator', 'super_admin'), removeCast);
 router.post('/movies/import', requireAuth, requireRole('moderator', 'super_admin'), csvUpload.single('file'), importCsv);
+
+router.get('/review-reports', requireAuth, requireRole('super_admin'), reportList);
+router.get('/review-reports/:id', requireAuth, requireRole('super_admin'), reportShow);
+router.patch('/review-reports/:id/status', requireAuth, requireRole('super_admin'), validate(updateReportStatusSchema), reportUpdateStatus);
+router.delete('/review-reports/:id/review', requireAuth, requireRole('super_admin'), reportDeleteReview);
 
 export default router;

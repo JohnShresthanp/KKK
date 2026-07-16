@@ -10,3 +10,4 @@ dist/
 backend/logs/
 backend/uploads/
 .aider*
+*.zip

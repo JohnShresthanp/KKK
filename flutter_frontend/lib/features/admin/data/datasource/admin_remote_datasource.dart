@@ -119,4 +119,47 @@ class AdminRemoteDataSource {
     if (data is List) return data;
     return [];
   }
+
+  Future<Map<String, dynamic>> getReviewReports({int page = 1, int limit = 20, String? status, String? reason, String? movieId, int? reporterId, String sort = 'createdAt', String order = 'desc'}) async {
+    final response = await _dioClient.get(
+      ApiConstants.adminReviewReports,
+      queryParameters: {
+        'page': page,
+        'limit': limit,
+        if (status != null) 'status': status,
+        if (reason != null) 'reason': reason,
+        if (movieId != null) 'movieId': movieId,
+        if (reporterId != null) 'reporterId': reporterId,
+        'sort': sort,
+        'order': order,
+      },
+    );
+    return response.data['data'] as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> getReviewReportById(String reportId) async {
+    final response = await _dioClient.get('${ApiConstants.adminReviewReports}/$reportId');
+    return response.data['data'] as Map<String, dynamic>;
+  }
+
+  Future<void> updateReportStatus(String reportId, String status) async {
+    await _dioClient.patch(
+      '${ApiConstants.adminReviewReports}/$reportId/status',
+      data: {'status': status},
+    );
+  }
+
+  Future<void> deleteReviewFromReport(String reportId) async {
+    await _dioClient.delete('${ApiConstants.adminReviewReports}/$reportId/review');
+  }
+
+  Future<void> submitReviewReport(String reviewId, String reason, {String? description}) async {
+    await _dioClient.post(
+      '/reviews/$reviewId/report',
+      data: {
+        'reason': reason,
+        if (description != null && description.isNotEmpty) 'description': description,
+      },
+    );
+  }
 }

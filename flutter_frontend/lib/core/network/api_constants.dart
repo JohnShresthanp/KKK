@@ -57,6 +57,7 @@ class ApiConstants {
   static const String adminDashboard = '/admin/stats';
   static const String adminFlaggedReviews = '/admin/reviews/flagged';
   static const String adminReports = '/admin/reports';
+  static const String adminReviewReports = '/admin/review-reports';
   static const String adminModerator = '/moderator';
 
   // Moderator
